@@ -132,4 +132,4 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
     * libdsn.tools.common.a - default local runtime providers, including network, aio, lock, etc., and a set of common tools like tracer/profiler/fault-injector.
     * libdsn.tools.simulator.a - the simulation tool
 
-If everything is as expected, congratulations, and you are ready to try our [tutorial](https://bitbucket.org/imzhenyu/rdsn/wiki/Tutorial) to develop your first service with rDSN.
+If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial-D) to develop your first service with rDSN.
