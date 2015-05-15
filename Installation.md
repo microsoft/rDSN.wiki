@@ -1,0 +1,135 @@
+### Overview
+
+rDSN has been built and tested on the following platforms:
+
+1. Ubuntu 14.04 LTS with gcc 4.8.2
+
+2. Mac OS X Yosemite with Apple LLVM version 6.1.0
+
+3. Windows 8.1/Server 2012 R2 with Visual Studio 2012 and 2013.
+
+Though not tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
+
+
+### Prerequisites
+
+#### Development Environment
+
+1. Ubuntu
+
+        ~$ sudo apt-get install build-essential
+
+2. Mac OS X. Please install the latest [Xcode](https://developer.apple.com/xcode/) from Mac App Store. We also recommend [Homebrew](http://brew.sh/) for handily handling dependent packages. Homebrew will install those packages to '/usr/local' by default.
+
+3. Windows. Both Visual Studio 2012 and 2013 are supported, and a free version of Visual Studio Community 2013 could be found [here](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
+
+#### CMake
+
+[CMake](http://www.cmake.org/download/) is a cross-platform build-generator tool. CMake does not build the project directly, yet it generates the files needed by the build tools such as GNU make, Visual Studio, nmake and etc. for building rDSN. Version 2.8.8 is the minimum required, however we recommend using the latest version.
+
+1. Ubuntu
+
+        ~$ sudo apt-get install cmake
+
+2. Mac OS X. Download the executable package from [here](http://www.cmake.org/download/), or use homebrew:
+
+        ~$ brew install --env=std cmake
+
+
+3. Windows. Download the executable package from [here](http://www.cmake.org/download/), and make sure that **cmake could be reachable through the PATH environment variable**.
+
+#### PHP
+
+[PHP](http://php.net/) is a server-side scripting language designed for web development but also used as a general-purpose programming language.
+
+1. Ubuntu
+
+        ~$ sudo apt-get install php5-cli
+
+2. Mac OS X
+
+        ~$ brew install --env=std php
+
+
+3. Windows. Download the executable package from [here](http://windows.php.net/download#php-5.6), and make sure that **php could be reachable through the PATH environment variable**.
+
+#### Boost C++ Library
+
+1. Ubuntu
+
+        ~$ sudo apt-get install libboost-all-dev
+
+2. Mac OS X. [Homebrew](http://brew.sh/) is recommended:
+
+        ~$ brew install --env=std boost
+
+3. Windows. The [prebuilt 1.57.0 windows binaries](http://sourceforge.net/projects/boost/files/boost-binaries/1.57.0/) is recommended instead of manual build. E.g. if the user would like to build 64 bit rDSN using Visual Studio 2013, the file boost_1_57_0-msvc-12.0-64.exe in that prebuilt directory is needed. **Suppose the boost library is installed in 'c:\boost_1_57_0'**.
+
+General installation information can be found [here](http://www.boost.org/doc/libs/1_57_0/more/getting_started/).
+
+#### Enhanced Apache Thrift and Google Protoc
+
+Please get the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) and [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built), and put them in the 'bin' subdirectory under the rDSN source tree. 
+
+### Build rDSN
+We use here the command-line, non-interactive CMake interface. Suppose later you will install rDSN to '/opt/rdsn' on UNIX, or 'c:\rdsn' on Windows.
+
+1. Open a shell. Your development tools must be reachable from this shell through the PATH environment variable:
+
+    a. Windows using Visual Studio 2013. Open a CMD console and execute:
+
+        "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
+
+2. Create a directory for containing the build. It is not supported to build rDSN directly in the source directory. Go to this directory:
+
+        ~/projects/rdsn$ mkdir mybuilddir
+        ~/projects/rdsn$ cd mybuilddir
+
+3. Generate build files by CMake:
+
+    a. Ubuntu
+
+        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+
+    b. Mac OS X
+
+        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+
+    c. Windows using Visual Studio 2013
+
+        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "Visual Studio 12 2013 Win64"
+
+    d. Windows using nmake
+
+        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
+
+    CMake will detect your development environment, perform a series of test and generate the files required for building rDSN. CMake will use default values for all build parameters. See the [CMake documentation](http://www.cmake.org/cmake/help/v2.8.8/cmake.html) for fine-tuning your build. E.g. if we need a "Debug" version, just append the parameter "-DCMAKE_BUILD_TYPE=Debug".
+
+4. After CMake has finished running, proceed to use IDE project files or start the build from the build directory:
+
+    a. UNIX
+
+        ~/projects/rdsn/mybuilddir$ make
+
+    b. Windows using nmake
+
+        ~/projects/rdsn/mybuilddir$ nmake 
+
+5. Install rDSN:
+
+    a. UNIX
+
+        ~/projects/rdsn/mybuilddir$ make install
+
+    b. Windows using nmake
+
+        ~/projects/rdsn/mybuilddir$ nmake install
+
+    Take Ubuntu as an example, the rDSN libraries will be installed in /opt/rdsn/lib and all header files in /opt/rdsn/include:
+
+    * libdsn.core.a - this is where the Service API and Tool API are defined and connected.
+    * libdsn.dev.a - higher level programming abstractions atop of Service API to improve programming agility
+    * libdsn.tools.common.a - default local runtime providers, including network, aio, lock, etc., and a set of common tools like tracer/profiler/fault-injector.
+    * libdsn.tools.simulator.a - the simulation tool
+
+If everything is as expected, congratulations, and you are ready to try our [tutorial](https://bitbucket.org/imzhenyu/rdsn/wiki/Tutorial) to develop your first service with rDSN.
