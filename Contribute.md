@@ -7,7 +7,7 @@ The beauty of open source world is that we can benefit from each other. We are m
 
 One first contribution is to adopt rDSN to develop your distributed systems (either for production, research, or teaching), so as to leveraging all these tools rDSN provides, or embracing the replication framework provided by rDSN. Please try and share us your feedbacks so we can continuously improving the code.
 
-Besides, we also believe that there are the following aspects that you may easily contribute to benefit all other applications atop of rDSN. Welcome to submit pull requests and/or sending us emails for direct contribution and/or collaborations on these topics. For those stand-alone components, we can integrate your code into part of the rDSN source tree, or, we can also have dedicated wiki pages to list your URLs so people can easily find them. In the former case, we will be at your service for initial commit, and later issues such as pull requests will need your assistance in the future.
+Besides, we also believe that there are the following aspects that you may easily contribute to benefit all other applications atop of rDSN. Welcome to submit pull requests and/or sending us emails for direct contribution and/or collaborations on these topics. For those stand-alone components, we can integrate your code into part of the rDSN source tree, or, we can also have dedicated wiki pages to list your URLs so people can easily find them.
 
 #### More native runtime libraries
 
