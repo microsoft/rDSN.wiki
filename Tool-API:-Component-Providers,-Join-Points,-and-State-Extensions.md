@@ -25,7 +25,7 @@ rDSN defines the interface of certain components (e.g., lock), and people can al
 * [read-write lock] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/zlock_provider.h)
 * [semaphore] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/zlock_provider.h)
 
-##### RPC and network
+##### RPC and Network
 
 * [network] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/network.h)
 * [RPC client session] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/network.h)
