@@ -12,14 +12,14 @@ This page lists all the available tools, runtime policies, and frameworks that a
 
 #### Tools 
 
-* nativerun: native runtime for online usage
-* simulator: runtime for development with replay capability
+* [nativerun](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/nativerun.cpp#L32): native runtime for online usage
+* [simulator](https://github.com/Microsoft/rDSN/blob/master/src/tools/simulator/simulator.cpp#L36): runtime for development with replay capability
 
 #### Toollets
 
-* tracer: task-level flow tracing
-* profiler: task-level profiling
-* fault-injector: network, disk, computation fault injection 
+* [tracer](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/tracer.cpp): task-level flow tracing
+* [profiler](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/profiler.cpp): task-level profiling
+* [fault-injector](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/fault_injector.cpp): network, disk, computation fault injection 
 
 #### Runtime policies
 
@@ -27,6 +27,6 @@ This page lists all the available tools, runtime policies, and frameworks that a
 
 #### Distributed Frameworks
 
-* perfect failure detector: monitor node liveness
-* replication: turn a single node service into a partitioned and replicated service
+* [perfect failure detector](https://github.com/Microsoft/rDSN/blob/master/include/dsn/dist/failure_detector/failure_detector.h#L36): monitor node liveness
+* [replication](https://github.com/Microsoft/rDSN/blob/master/include/dsn/dist/replication.h#L28): turn a single node service into a partitioned and replicated service
 
