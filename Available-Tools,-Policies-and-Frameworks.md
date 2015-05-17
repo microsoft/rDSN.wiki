@@ -8,7 +8,7 @@ rDSN provides three-layer support for applications atop of rDSN.
   * **automated replication** with minor further development cost
 * layer 3: from single service to workflow across multiple services to handle end-to-end incoming workloads (coming later)
 
-This page lists all the available tools, runtime policies, and frameworks that are developed atop of rDSN to achieve the above goals, and they can be leveraged by almost **all rDSN applications**. Note the framework themselves are also developed on atop of rDSN and benefit from lower-layer support. 
+This page lists all the available tools, runtime policies, and frameworks that are developed atop of rDSN to achieve the above goals, and they can be leveraged by almost **all rDSN applications**. Note the framework themselves are also developed on atop of rDSN and benefit from lower-layer support, while the others are built using rDSN's [Tool API](https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions).
 
 #### Tools 
 
