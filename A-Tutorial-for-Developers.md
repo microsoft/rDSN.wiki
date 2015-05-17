@@ -308,7 +308,14 @@ rpc_message_channel = RPC_CHANNEL_UDP
 
 ### STEP 7. Systematic test against various failures and scheduling decisions
 
-rDSN provides a fault injector together with the simulator to systematically test your system against various failures (e.g., message delay, message lost, task scheduling re-ordering, disk failure, very long task execution), to expose early the possible bugs. Note in this case, we can gradually add more clients to make the system more complicated. 
+rDSN provides a fault injector together with the simulator to systematically test your system against various failures (e.g., message delay, message lost, task scheduling re-ordering, disk failure, very long task execution), to expose early the possible bugs. Note in this case, we first add an "assert" in our client code to ensure the second read always get the same value as we get with the first add operation when both error codes are ok. Then we set client count in configuration to 2 to see what happens.
+
+```C++
+if (err1 == 0 && err2 == 0)
+{
+    assert (resp1 == resp2);
+}
+```
 
 ```bash
 [apps.client]
