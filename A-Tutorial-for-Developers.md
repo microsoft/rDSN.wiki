@@ -87,9 +87,15 @@ call RPC_COUNTER_COUNTER_ADD end, return ERR_SUCCESS
 ...
 ```
 
+Note for the above "cmake .." on Windows, you may encounter certain errors, and you may use the command similar to the following instead.
+
+```bash
+~/projects/rdsn/tutorial/counter/build$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
+```
+
 ### STEP 2. Implement business logic
 
-In order to plug-in the real business logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h.
+In order to plug-in the real business logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h. Note rDSN has some **[programming rules](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)** to ensure the built-in tools and frameworks can work.
 
 ```C++
  6 class counter_service_impl : public counter_service
