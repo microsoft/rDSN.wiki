@@ -134,8 +134,7 @@ call RPC_COUNTER_COUNTER_ADD end, return 2, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 ...
 ```
-
-For applications that use asynchronous client 
+rDSN provides both synchronous and asynchronous client access for the service as in **counter.client.h** in this case. To use asynchronous client, developers implement customized handlers to process the response from the server, e.g., **end_add** and **end_read** in this case. We skip here for simplicity.
 
 ### STEP 3. Run with the native runtime and deployment
 
@@ -279,7 +278,7 @@ You probably already notice that there is a configuration above like "[core] log
 logging_factory_name = new_logger
 ```
 
-rDSN is designed to be open, and many of its components can be replaced like this. Check out **<dsn/tool_api.h>** to see a lot more and follow the examples under **$(rDSN_DIR)/src/tools/common/** to plug-in your own.
+rDSN is designed to be open, and many of its components can be replaced like this. Check out [here](https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions) to see a lot more and follow the examples under **$(rDSN_DIR)/src/tools/common/** to plug-in your own.
 
 ### STEP 6. Connect the service with other languages (optional)
 
@@ -326,7 +325,7 @@ RPC_CHANNEL_TCP = thrift,dsn::tools::asio_network_provider, 65536
 
 ### STEP 8. Scale-up the service
 
-So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4 in this case. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rDSN, all non-deterministic behaviors must be implemented using rDSN's service API, such as locks. However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
+So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4 in this case. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rDSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
 
 ```C++
  10 virtual void on_add(const ::dsn::example::count_op& op, ::dsn::service::rpc_replier<int32_t>& reply)
