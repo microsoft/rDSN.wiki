@@ -3,20 +3,21 @@ We will develop & operate a counter service here and go through many of rDSN's f
 ### Quick links
 
 * STEP 1. Write the service interface and run!
-* STEP 2. Implement business logic
+* STEP 2. Implement application logic
 * STEP 3. Run with the native runtime and deployment
 * STEP 4. Understand what is happening with logging
-* STEP 5. Plug-in your own low level components (optional)
-* STEP 6. Connect the service with other languages (optional)
-* STEP 7. Open service with multiple ports (optional)
-* STEP 8. Scale-up the service
-* STEP 9. Understanding the performance using the profiler tool
-* STEP 10. Operate your system with local and remote cli 
-* STEP 11. Scale-out and replicate the service
-* STEP 12. Test robustness with fault injection and simulator
-* STEP 13. Check global correctness using global assertion across nodes
-* STEP 14. Replay for reproducing the bugs
-* STEP 15. Handle system overloading using admission controller
+* STEP 5. Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts
+* STEP 6. Scale-up the service
+* STEP 7. Systematic test against various failures and scheduling decisions
+* STEP 8. Understanding the performance using the profiler tool
+* STEP 9. Operate your system with local and remote cli 
+* STEP 10. Scale-out and replicate the service
+* STEP 11. Check global correctness using global assertion across nodes
+* STEP 12. Handle system overloading using admission controller
+* STEP 13. Plug-in your own low level components (optional)
+* STEP 14. Connect the service with other languages (optional)
+* STEP 15. Open service with multiple ports (optional)
+
 
 ### STEP 1. Write the service interface and run!
 
@@ -93,9 +94,9 @@ Note for the above "cmake .." on Windows, you may encounter certain errors, and 
 ~/projects/rdsn/tutorial/counter/build$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
 ```
 
-### STEP 2. Implement business logic
+### STEP 2. Implement application logic
 
-In order to plug-in the real business logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h. Note rDSN has some **[programming rules](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)** to ensure the built-in tools and frameworks can work.
+In order to plug-in the real application logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h. Note rDSN has some **[programming rules](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)** to ensure the built-in tools and frameworks can work.
 
 ```C++
  6 class counter_service_impl : public counter_service
@@ -239,12 +240,163 @@ is_trace = true
 is_trace = false
 ```
 
-### STEP 5. Plug-in your own low level components (optional)
+### STEP 5. Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts
+
+Implementing the application logic usually requires many rounds of try-and-error before it can be stabilized. rDSN provides deterministic execution so as to enable as if the developers were developing a single-thread sequential program. 
+
+```bash
+[core]
+tool = simulator
+
+[tools.simulator]
+random_seed = 2756568580
+use_given_random_seed = true
+```
+
+The non-determinism of the whole system is now determined by a single **random_seed** as shown above. By setting **use_given_random_seed = true**, the system is deterministic as long as the random seed does not change. Even better, when paused in the debugger for debugging, developers can look into the **dsn_all** global variable to find the current global state snapshot, and since time is virtualized with simulator, there is no worry about false timeout - a common annoying issue debugging distributed systems in debugger. By this means, rDSN helps developers to do root cause analysis much more efficiently than before.
+
+
+### STEP 6. Scale-up the service
+
+So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rNET_HDR_DSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
+
+```C++
+ 10 virtual void on_add(const ::dsn::example::count_op& op, ::dsn::service::rpc_replier<int32_t>& reply)
+ 11 {
+ 12   ::dsn::service::zauto_write_lock l(_lock);
+ 13   auto result = (_counters[op.name] += op.operand);
+ 14   reply(result);
+ 15 }
+ 16
+ 17 virtual void on_read(const std::string& name, ::dsn::service::rpc_replier<int32_t>& reply)
+ 18 {
+ 19   ::dsn::service::zauto_read_lock l(_lock);
+ 20   auto it = _counters.find(name);
+ 21   auto result = it != _counters.end() ? it->second : 0;
+ 22   reply(result);
+ 23 }
+ 24
+ 25 private:
+ 26 ::dsn::service::zrwlock _lock;
+```
+
+Another approach without using locks is to partition the counter name space so that the **ADD** and **READ** with the same counter name will always be executed by a same thread. rDSN supports this by introducing **partitioned** thread pools, which is simply enabled by setting **[threadpool.SOME_POOL_CODE] partitioned = true**. When emitting a task to be handled by a partitioned thread pool, a **hash** value needs to be specified so that the thread with index **hash % worker_count** will serve the task. You can find this parameter in our generate client code.
+
+At this point, we want to introduce **declarative configuration among CPU cores, threads, and tasks** in rNET_HDR_DSN, which is important when there are a lot more kinds of tasks in the system. Following is an example (not for our tutorial) where on a machine with four CPU cores, we define two thread pools, and they use one and three cores respectively to avoid interference (e.g., many RPC_COUNTER_READ pending tasks block execution of RPC_COUNTER_ADD). Note we also change the default timeout and channel for RPC calls.
+
+```bash
+[threadpool.THREAD_POOL_COUNTER_DEFAULT]
+name = counter update
+worker_count = 1
+worker_affinity_mask = 0x1 # first core
+
+[threadpool.THREAD_POOL_DEFAULT]
+name = counter read
+worker_count = 6
+worker_affinity_mask = 0xE # later three core
+
+[task.RPC_COUNTER_ADD]
+pool_code = THREAD_POOL_COUNTER_DEFAULT
+rpc_timeout_milliseconds = 1000
+rpc_message_channel = RPC_CHANNEL_UDP
+
+[task.RPC_COUNTER_READ]
+pool_code = THREAD_POOL_DEFAULT
+rpc_timeout_milliseconds = 500
+rpc_message_channel = RPC_CHANNEL_UDP
+```
+
+### STEP 7. Systematic test against various failures and scheduling decisions
+
+rDSN provides a fault injector together with the simulator to systematically test your system against various failures (e.g., message delay, message lost, task scheduling re-ordering, disk failure, very long task execution), to expose early the possible bugs. Note in this case, we can gradually add more clients to make the system more complicated. 
+
+```bash
+[apps.client]
+name = client
+type = counter_client
+arguments = localhost 27001
+count = 2
+run = true
+
+[core]
+tool = simulator
+toollets = tracer, fault_injector
+
+; logging_factory_name = dsn::tools::screen_logger
+
+[tools.simulator]
+random_seed = -1438568420
+use_given_random_seed = false
+```
+
+Note despite that we have multiple threads in the server serving the requests, the simulator can still run the whole system as if it were a single thread to ensure a deterministic execution. We set **use_given_random_seed = false** in this case, so each run of the system is a different sequence. We usually start many runs simultaneously to speed-up the test. An example can be find [here](https://github.com/Microsoft/rDSN/blob/master/src/apps/replication/exe/test.cmd) which we use for testing our replication framework.
+
+If some of the instances expose bugs (by hitting assertions or crashes), the first thing to do is look into the first logging file log.1.txt, find the random seed for this run, and then go to STEP 5 with bugs reproduced for debugging.
+
+```bash
+00:00:00.000(0) system.io-thrd.5d30: env.provider.simulator, simulation.random seed for this round is 225948868
+```
+
+### STEP 8. Understanding the performance using the profiler tool
+
+rDSN provides the profiler toollet to understand the performance of the system: including latency measurement for each kind of RPC calls, and throughput measurements for the thread pools as well as the low level components (e.g., network, disk AIO). Similar to the tracer toollet, here is the way we enable the profiler. We illustrate how to extract the profiling results next using cli tool provided by rDSN.
+
+```bash
+[core]
+
+;tool = simulator
+tool = nativerun
+toollets = profiler
+;toollets = tracer, profiler, fault_injector
+pause_on_start = false
+```
+
+### STEP 9. Operate your system with local and remote cli 
+
+The cli tool provides a console with which developers can get information from all tools (cli exposes API as part of the Tool API interface, so tools can register their commands), and possibly control their behavior (e.g., switch on/off). Both local and remote cli tools are enabled via configuration. Note we also need to ensure logs are dumped to files instead of on-screen to avoid interference with local cli console I/O.
+
+```bash 
+[core]
+cli_local = true
+cli_remote = true
+;logging_factory_name = dsn::tools::screen_logger
+```
+
+// TODO: cli with fault injection, tracer, and profiler 
+
+
+### STEP 10. Scale-out and replicate the service
+
+```bash
+~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter.rep replication
+```
+
+// TODO: more implementation for replication, see /tutorial/counter.replication/counter.server.impl.h/.cpp
+
+
+### STEP 11. Check global correctness using global assertion across nodes
+
+// TODO:
+
+### STEP 12. Handle system overloading using admission controller
+
+A simple approach is to limit the upper bound of the task queue size.
+
+```bash
+[threadpool.THREAD_POOL_DEFAULT]
+name = default
+partitioned = false
+max_input_queue_length = 1024
+```
+
+// TODO: You can also register your own admission controller and set it in the configuration file.
+
+### STEP 13. Plug-in your own low level components (optional)
 You probably already notice that there is a configuration above like "[core] logging_factory_name = dsn::tools::screen_logger". In this case, we are specifying that we would like to use the **screen_logger** as our logging provider. You may also change it to "dsn::tools::simple_logger" as a file logger. Or even better, you may already have your own logging system already, and rDSN allows easy integration as follows. 
 
-#### 5.1. Follow the example in **$(rDSN_DIR)/src/tools/common/simple_logger.h/.cpp** to implement a new logging provider by wrapping your existing logger.
+#### 13.1. Follow the example in **$(rDSN_DIR)/src/tools/common/simple_logger.h/.cpp** to implement a new logging provider by wrapping your existing logger.
 
-#### 5.2. In counter.main.cpp, include the header file of what you just implemented, and register the provider to rDSN.
+#### 13.2. In counter.main.cpp, include the header file of what you just implemented, and register the provider to rDSN.
 
 ```C++
  11 int main(int argc, char** argv)
@@ -271,7 +423,7 @@ You probably already notice that there is a configuration above like "[core] log
  32 }
 ```
 
-#### 5.3. In config.ini, specify the logging provider, and it is done. 
+#### 13.3. In config.ini, specify the logging provider, and it is done. 
 
 ```bash
 [core]
@@ -280,7 +432,7 @@ logging_factory_name = new_logger
 
 rDSN is designed to be open, and many of its components can be replaced like this. Check out [here](https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions) to see a lot more and follow the examples under **$(rDSN_DIR)/src/tools/common/** to plug-in your own.
 
-### STEP 6. Connect the service with other languages (optional)
+### STEP 14. Connect the service with other languages (optional)
 
 Although the current rDSN only supports C++ to implement the service code, it allows clients to be in other languages such as Java, C#, Python, or even others. The way it implements those is to allow inter-operation with clients generated by the existing tools such as Apache Thrift (with the same .thrift definition).
 
@@ -296,13 +448,11 @@ For this example, you may define a macro called **DSN_NOT_USE_DEFAULT_SERIALIZAT
 ```bash
 [network.27001]
 ; channel = message_format, network_provider_name, buffer_block_size
-;RPC_CHANNEL_TCP = dsn,dsn::tools::asio_network_provider, 65536
-;RPC_CHANNEL_UDP = dsn,dsn::tools::asio_network_provider, 65536
-RPC_CHANNEL_TCP = thrift,dsn::tools::asio_network_provider, 65536
-;RPC_CHANNEL_UDP = thrift,dsn::tools::asio_network_provider, 65536
+;RPC_CHANNEL_TCP = NET_HDR_DSN,dsn::tools::asio_network_provider, 65536
+RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
 
-### STEP 7. Open service with multiple ports (optional)
+### STEP 15. Open service with multiple ports (optional)
 
 rDSN also supports opening multiple ports for the same services, and each port may allow different data transmission protocols. Specifically, the message headers can be different, but the data encoding/decoding must be the same (so far). One possible scenario is that we open a dedicated port for external request handling (possibly with a different message protocol). Following is an example where we open two ports for our sample application, and allow both rDSN's message protocol and standard Thrift binary protocol. 
 
@@ -316,140 +466,11 @@ run = true
 
 [network.27001]
 ; channel = message_format, network_provider_name, buffer_block_size
-RPC_CHANNEL_TCP = dsn,dsn::tools::asio_network_provider, 65536
+RPC_CHANNEL_TCP = NET_HDR_DSN,dsn::tools::asio_network_provider, 65536
 
 [network.27002]
 ; channel = message_format, network_provider_name, buffer_block_size
-RPC_CHANNEL_TCP = thrift,dsn::tools::asio_network_provider, 65536
+RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
-
-### STEP 8. Scale-up the service
-
-So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4 in this case. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rDSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
-
-```C++
- 10 virtual void on_add(const ::dsn::example::count_op& op, ::dsn::service::rpc_replier<int32_t>& reply)
- 11 {
- 12   ::dsn::service::zauto_write_lock l(_lock);
- 13   auto result = (_counters[op.name] += op.operand);
- 14   reply(result);
- 15 }
- 16
- 17 virtual void on_read(const std::string& name, ::dsn::service::rpc_replier<int32_t>& reply)
- 18 {
- 19   ::dsn::service::zauto_read_lock l(_lock);
- 20   auto it = _counters.find(name);
- 21   auto result = it != _counters.end() ? it->second : 0;
- 22   reply(result);
- 23 }
- 24
- 25 private:
- 26 ::dsn::service::zrwlock _lock;
-```
-
-Another approach without using locks is to partition the counter name space so that the **ADD** and **READ** with the same counter name will always be executed by a same thread. rDSN supports this by introducing **partitioned** thread pools, which is simply enabled by setting **[threadpool.SOME_POOL_CODE] partitioned = true**. When emitting a task to be handled by a partitioned thread pool, a **hash** value needs to be specified so that the thread with index **hash % worker_count** will serve the task. You can find this parameter in our generate client code.
-
-At this point, we want to introduce **declarative configuration among CPU cores, threads, and tasks** in rDSN, which is important when there are a lot more kinds of tasks in the system. Following is an example (not for our tutorial) where on a machine with four CPU cores, we define two thread pools, and they use one and three cores respectively to avoid interference (e.g., many RPC_COUNTER_READ pending tasks block execution of RPC_COUNTER_ADD). Note we also change the default timeout and channel for RPC calls.
-
-```bash
-[threadpool.THREAD_POOL_COUNTER_DEFAULT]
-name = counter update
-worker_count = 1
-worker_affinity_mask = 0x1 # first core
-
-[threadpool.THREAD_POOL_DEFAULT]
-name = counter read
-worker_count = 6
-worker_affinity_mask = 0xE # later three core
-
-[task.RPC_COUNTER_ADD]
-pool_code = THREAD_POOL_COUNTER_DEFAULT
-rpc_timeout_milliseconds = 1000
-rpc_message_channel = RPC_CHANNEL_UDP
-
-[task.RPC_COUNTER_READ]
-pool_code = THREAD_POOL_DEFAULT
-rpc_timeout_milliseconds = 500
-rpc_message_channel = RPC_CHANNEL_UDP
-```
-### STEP 9. Understanding the performance using the profiler tool
-
-rDSN provides the profiler toollet to understand the performance of the system: including latency measurement for each kind of RPC calls, and throughput measurements for the thread pools as well as the low level components (e.g., network, disk AIO). Similar to the tracer toollet, here is the way we enable the profiler. We illustrate how to extract the profiling results next using cli tool provided by rDSN.
-
-```bash
-[core]
-
-;tool = simulator
-tool = nativerun
-toollets = profiler
-;toollets = tracer, profiler, fault_injector
-pause_on_start = false
-```
-
-### STEP 10. Operate your system with local and remote cli 
-
-The cli tool provides a console with which developers can get information from all tools (cli exposes API as part of the Tool API interface, so tools can register their commands), and possibly control their behavior (e.g., switch on/off). Both local and remote cli tools are enabled via configuration. Note we also need to ensure logs are dumped to files instead of on-screen to avoid interference with local cli console I/O.
-
-```bash 
-[core]
-cli_local = true
-cli_remote = true
-;logging_factory_name = dsn::tools::screen_logger
-```
-
-// TODO: cli with fault injection, tracer, and profiler 
-
-
-### STEP 11. Scale-out and replicate the service
-
-```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter.rep replication
-```
-
-// TODO: more implementation for replication, see /tutorial/counter.replication/counter.server.impl.h/.cpp
-
-### STEP 12. Test robustness with fault injection and simulator
-
-```bash
-[core]
-tool = simulator
-toollets = tracer, fault_injector
-
-[tools.simulator]
-random_seed = -1438568420
-use_given_random_seed = false
-```
-// TODO: start multiple testing instances, see example /src/apps/replication/exe/test.cmd
-
-### STEP 13. Check global correctness using global assertion across nodes
-
-### STEP 14. Replay for reproducing the bugs
-
-Find the random seed used for driving simulation in the beginning of the log (e.g., -1438568420) , and set section of [tools.simulator] as follows.
-
-```bash
-[core]
-tool = simulator
-toollets = tracer, fault_injector
-
-[tools.simulator]
-random_seed = -1438568420
-use_given_random_seed = true
-```
-
-### STEP 15. Handle system overloading using admission controller
-
-A simple approach is to limit the upper bound of the task queue size.
-
-```bash
-[threadpool.THREAD_POOL_DEFAULT]
-name = default
-partitioned = false
-max_input_queue_length = 1024
-```
-
-// TODO: You can also register your own admission controller and set it in the configuration file.
-
-
 
 
