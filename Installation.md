@@ -6,7 +6,7 @@ rDSN has been built and tested on the following platforms:
 
 2. Mac OS X Yosemite with Apple LLVM version 6.1.0
 
-3. Windows 8.1/Server 2012 R2 with Visual Studio 2012 and 2013.
+3. Windows 8.1/Server 2012 R2 with Visual Studio 2013.
 
 Though not tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
 
