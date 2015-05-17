@@ -136,4 +136,4 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
     * libdsn.replication - replication server library
     * libdsn.replication.meta_server - replication meta server library
 
-If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial-D) to develop your first service with rDSN.
+If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers) to develop your first service with rDSN.
