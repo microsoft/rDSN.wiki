@@ -9,7 +9,7 @@ rDSN is designed to be extremely customizable and extensible to satisfy the foll
 
 rDSN's Tool API therefore provides three mechanisms to achieve these goals.
 
-1. Components Providers
+### Components Providers
 
 rDSN defines the interface of certain components (e.g., lock), and people can always implement their own and register it into the framework. Meanwhile, because there will be multiple implementations for the same interfaces, it also helps debugging (either correctness or performance) by comparing the system with different component implementations. Currently, rDSN supports the following components to be registered (always check the [tool API header file](https://github.com/Microsoft/rDSN/blob/master/include/dsn/tool_api.h) for the latest list), and you can always find their example implementations in the source tree as references.
 
@@ -46,7 +46,10 @@ rDSN defines the interface of certain components (e.g., lock), and people can al
 * [performance counter] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/perf_counter.h)
 * [logging provider] (https://github.com/Microsoft/rDSN/blob/master/include/dsn/internal/logging_provider.h)
 
+### Join Points
 
+
+### State Extensions
 
 
 
