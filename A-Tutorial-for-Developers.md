@@ -121,8 +121,8 @@ In order to plug-in the real application logic, we need to write a new service c
 ```
 To integrate the new class into the real execution, we need to change the member service in class **counter_server_app** from **counter_service** to **counter_service_impl**. We also change the logic in **counter_client_app** to do some meaningful test (all in **counter.app.example.h**).
 ```C++
-70 ::dsn::example::count_op req = {"counter1", 1}; 
-74 std::cout << "call RPC_COUNTER_COUNTER_ADD end, return " << resp << ", err = " << err.to_string() << std::endl; 
+90 ::dsn::example::count_op req = {"counter1", 1}; 
+94 std::cout << "call RPC_COUNTER_COUNTER_ADD end, return " << resp << ", err = " << err.to_string() << std::endl; 
 ...
 ```
 After re-compiling and executing the program, we get:
