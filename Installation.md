@@ -40,7 +40,7 @@ Though not tested, we assume rDSN can run on most platforms across Linux, Mac an
 
 #### PHP
 
-[PHP](http://php.net/) is a server-side scripting language designed for web development but also used as a general-purpose programming language.
+[PHP](http://php.net/) is a server-side scripting language designed for web development, and here we use it for code generation purpose.
 
 1. Ubuntu
 
@@ -89,21 +89,24 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
 
     a. Ubuntu
 
-        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
 
     b. Mac OS X
 
-        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
 
     c. Windows using Visual Studio 2013
 
-        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "Visual Studio 12 2013 Win64"
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "Visual Studio 12 2013 Win64"
 
     d. Windows using nmake
 
-        ~/projects/rdsn/mybuilddir$ cmake ~/projects/rdsn -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
 
-    CMake will detect your development environment, perform a series of test and generate the files required for building rDSN. CMake will use default values for all build parameters. See the [CMake documentation](http://www.cmake.org/cmake/help/v2.8.8/cmake.html) for fine-tuning your build. E.g. if we need a "Debug" version, just append the parameter "-DCMAKE_BUILD_TYPE=Debug".
+    CMake will detect your development environment, perform a series of test and generate the files required for building rDSN. CMake will use default values for all build parameters. See the [CMake documentation](http://www.cmake.org/cmake/help/v2.8.8/cmake.html) for fine-tuning your build. E.g. if we need a "Debug" version, just append the parameter "-DCMAKE_BUILD_TYPE=Debug". When under windows, we may encounter the error of "cannot find the following boost libraries", and this is usually caused by one of following reasons:
+
+* invalid local cache, please clean up the build directory, and retry.
+* incompatible boost library version versus local compiler settings, e.g., 32 bits vs 64 bits, or VS2013 (12.0) boost libraries while local visual studio is 2012. Please fix and retry.
 
 4. After CMake has finished running, proceed to use IDE project files or start the build from the build directory:
 
@@ -128,8 +131,12 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
     Take Ubuntu as an example, the rDSN libraries will be installed in /opt/rdsn/lib and all header files in /opt/rdsn/include:
 
     * libdsn.core.a - this is where the Service API and Tool API are defined and connected.
-    * libdsn.dev.a - higher level programming abstractions atop of Service API to improve programming agility
+    * libdsn.dev.a - higher level programming syntactic sugar
     * libdsn.tools.common.a - default local runtime providers, including network, aio, lock, etc., and a set of common tools like tracer/profiler/fault-injector.
     * libdsn.tools.simulator.a - the simulation tool
+    * libdsn.failure_detecotor - the perfect failure detector library
+    * libdsn.replication.clientlib - replication client library
+    * libdsn.replication - replication server library
+    * libdsn.replication.meta_server - replication meta server library
 
 If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial-D) to develop your first service with rDSN.
