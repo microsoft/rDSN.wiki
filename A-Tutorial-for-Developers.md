@@ -2,16 +2,16 @@ We will develop & operate a counter service here and go through many of rDSN's f
 
 ### Quick links
 
-* STEP 1. Write the service interface and run!
-* STEP 2. Implement application logic
-* STEP 3. Run with the native runtime and deployment
-* STEP 4. Understand what is happening with logging
-* STEP 5. Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts
-* STEP 6. Scale-up the service
-* STEP 7. Systematic test against various failures and scheduling decisions
-* STEP 8. Understanding the performance using the profiler tool
-* STEP 9. Operate your system with local and remote cli 
-* STEP 10. Scale-out and replicate the service
+* STEP 1. [Write the service interface and run!](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-1-write-the-service-interface-and-run)
+* STEP 2. [Implement application logic](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-2-implement-application-logic)
+* STEP 3. [Run with the native runtime and deployment](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-3-run-with-the-native-runtime-and-deployment)
+* STEP 4. [Understand what is happening with logging](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-4-understand-what-is-happening-with-logging)
+* STEP 5. [Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-5-deterministic-execution-with-all-nodes-state-in-one-process-and-debug-wo-worrying-about-false-timeouts)
+* STEP 6. [Scale-up the service](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-6-scale-up-the-service)
+* STEP 7. [Systematic test against various failures and scheduling decisions](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-7-systematic-test-against-various-failures-and-scheduling-decisions)
+* STEP 8. [Understanding the performance using the profiler tool](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-8-understanding-the-performance-using-the-profiler-tool)
+* STEP 9. [Operate your system with local and remote cli ](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-9-operate-your-system-with-local-and-remote-cli)
+* STEP 10. [Scale-out and replicate the service](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-10-scale-out-and-replicate-the-service)
 * STEP 11. Check global correctness using global assertion across nodes
 * STEP 12. Handle system overloading using admission controller
 * STEP 13. Plug-in your own low level components (optional)
