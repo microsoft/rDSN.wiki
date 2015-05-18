@@ -7,7 +7,7 @@ rDSN is designed to be extremely customizable and extensible to satisfy the foll
 
 ![rDSN-layer1](https://raw.githubusercontent.com/Microsoft/rDSN/master/resources/rdsn-layer1.jpg)
 
-rDSN's Tool API therefore provides three mechanisms to achieve these goals.
+rDSN's Tool API therefore provides three mechanisms to achieve these goals. Tool examples can be found [here](https://github.com/Microsoft/rDSN/wiki/Available-Tools,-Policies-and-Frameworks).
 
 ### Component Providers
 
