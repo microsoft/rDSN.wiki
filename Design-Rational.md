@@ -12,5 +12,3 @@ To address this challenge, we finally come to **three design principles**.
 
 With these design principles, rDSN introduces a three-layer execution and programming model, for the development of ranging from a single node, a self-contained and distributed service, to an end-to-end workflow atop of many services.
 
-// TODO: architecture figures and descriptions
-
