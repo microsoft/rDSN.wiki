@@ -48,8 +48,11 @@ rDSN defines the interface of certain components (e.g., lock), and people can al
 
 ### Join Points
 
+Join points provide opportunities to monitor and/or manipulate the execution flow as well as its context. See the [tracer](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/tracer.cpp#L34) and [fault-injector](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/fault_injector.cpp#L98) for examples.
 
 ### State Extensions
+
+State extension allows tools to attach certain context to the tasks and messages for certain purpose. E.g., the [profiler](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/profiler.cpp#L53) tool attaches timestamp to calculate the time spent on each stage of a RPC call.
 
 
 
