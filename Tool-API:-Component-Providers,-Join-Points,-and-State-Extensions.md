@@ -5,7 +5,7 @@ rDSN is designed to be extremely customizable and extensible to satisfy the foll
 * Developers' personal favor of certain libraries.
 * Requirements from specific tools, e.g., a simulator virtualizes time and network by replacing these two components; a tracer attaches timestamps to tasks and RPC messages to calculate the time cost for each stage of an execution flow.
 
-***
+![rDSN-layer1](https://raw.githubusercontent.com/Microsoft/rDSN/master/resources/rdsn-layer1.jpg)
 
 rDSN's Tool API therefore provides three mechanisms to achieve these goals.
 
