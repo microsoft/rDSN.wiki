@@ -51,7 +51,6 @@ generate 'counter/counter.client.h' successfully!
 generate 'counter/counter.code.definition.h' successfully!
 generate 'counter/config.ini' successfully!
 generate 'counter/counter.main.cpp' successfully!
-generate 'counter/counter.makefile' successfully!
 generate 'counter/counter.server.h' successfully!
 generate 'counter/counter.types.h' successfully!
 ...
