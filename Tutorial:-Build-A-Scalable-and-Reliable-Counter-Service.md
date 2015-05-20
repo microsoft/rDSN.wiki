@@ -77,7 +77,7 @@ app_name = counter.instance0
 app_type = counter 
 partition_count = 1
 max_replica_count = 3
-'''
+```
 
 Then go to the directory where 'counter.exe' is generated and run; make sure 'config.ini' is also copied there. 
 
