@@ -1,4 +1,4 @@
-We will develop & operate a counter service here and go through many of rDSN's features. Before exercising this tutorial, please make sure you have already [installed](https://github.com/Microsoft/rDSN/wiki/Installation) rDSN on your machine.
+We will develop & operate a counter service here and go through many of rDSN's features at layer 1. Before exercising this tutorial, please make sure you have already [installed](https://github.com/Microsoft/rDSN/wiki/Installation) rDSN on your machine.
 
 ### Quick links
 
