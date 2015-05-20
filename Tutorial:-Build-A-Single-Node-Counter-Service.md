@@ -2,16 +2,18 @@ We will develop & operate a counter service here and go through many of rDSN's f
 
 ### Quick links
 
-* STEP 1. [Write the service interface and run!](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-1-write-the-service-interface-and-run)
-* STEP 2. [Implement application logic](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-2-implement-application-logic)
-* STEP 3. [Run with the native runtime and deployment](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-3-run-with-the-native-runtime-and-deployment)
-* STEP 4. [Understand what is happening with logging](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-4-understand-what-is-happening-with-logging)
-* STEP 5. [Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-5-deterministic-execution-with-all-nodes-state-in-one-process-and-debug-wo-worrying-about-false-timeouts)
-* STEP 6. [Scale-up the service](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-6-scale-up-the-service)
-* STEP 7. [Systematic test against various failures and scheduling decisions](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-7-systematic-test-against-various-failures-and-scheduling-decisions)
-* STEP 8. [Understanding the performance using the profiler tool](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-8-understanding-the-performance-using-the-profiler-tool)
-* STEP 9. [Operate your system with local and remote cli ](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-9-operate-your-system-with-local-and-remote-cli)
-* STEP 10. [Scale-out and replicate the service](https://github.com/Microsoft/rDSN/wiki/A-Tutorial-for-Developers#step-10-scale-out-and-replicate-the-service)
+* STEP 1. [Write the service interface and run!](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-1-write-the-service-interface-and-run)
+* STEP 2. [Implement application logic](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-2-implement-application-logic)
+* STEP 3. [Deploy with single-executable, multiple-role, multiple-instance]()
+* STEP 4. [Understand what is happening with logging](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-4-understand-what-is-happening-with-logging)
+* STEP 5. [View ALL state in a single debugger, and debug w/o worring about false timeouts]()
+
+* STEP 5. [Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-5-deterministic-execution-with-all-nodes-state-in-one-process-and-debug-wo-worrying-about-false-timeouts)
+* STEP 6. [Scale-up the service](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-6-scale-up-the-service)
+* STEP 7. [Systematic test against various failures and scheduling decisions](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-7-systematic-test-against-various-failures-and-scheduling-decisions)
+* STEP 8. [Understanding the performance using the profiler tool](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-8-understanding-the-performance-using-the-profiler-tool)
+* STEP 9. [Operate your system with local and remote cli ](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-9-operate-your-system-with-local-and-remote-cli)
+* STEP 10. [Scale-out and replicate the service](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-10-scale-out-and-replicate-the-service)
 * STEP 11. Check global correctness using global assertion across nodes
 * STEP 12. Handle system overloading using admission controller
 * STEP 13. Plug-in your own low level components (optional)
@@ -137,17 +139,49 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 ```
 rDSN provides both synchronous and asynchronous client access for the service as in **counter.client.h** in this case. To use asynchronous client, developers implement customized handlers to process the response from the server, e.g., **end_add** and **end_read** in this case. We skip here for simplicity.
 
-### STEP 3. Run with the native runtime and deployment
+### STEP 3. Deploy with single-executable, multiple-role, multiple-instance
 
-It may already draw your curiosity that we have things like "unknown: simulation.random seed for this round is -1139212112" in the output of the previous runs. This is because so far we are running the client and the server as a single process and with the simulator tool provided by rDSN. Now let's change the tool from **simulator** to **nativerun** as follows in the generated **config.ini**.
+You may already feel strage that we don't start a client and a server separately for the above exercises. rDSN advocates a single-executable, multiple-role, multiple-instance deployment model. In the above case, both the client and the server roles are registered in **main** of the host process, so their execution code are within the same executable after compilation. In order to enable this, rDSN actually has some rules like no global variables etc. to avoid confliction, see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ) for more information. 
+
+```C++
+int main(int argc, char** argv)
+{
+  // register all possible service apps
+  dsn::service::system::register_service<::dsn::example::counter_server_app>("counter_server");
+  dsn::service::system::register_service<::dsn::example::counter_client_app>("counter_client");
+  
+  // register all possible tools and toollets
+  dsn::tools::register_tool<dsn::tools::nativerun>("nativerun");
+  dsn::tools::register_tool<dsn::tools::simulator>("simulator");
+  ...
+```
+
+When for the real execution, what roles and how many instances for each role as well as their arguments are specified in the configuration file. The following configuration starts one server and one client for the given process.
+
+```bash
+[apps.counter.server]
+name = server
+type = counter_server
+arguments = 
+ports = 27001
+run = true
+
+[apps.client]
+name = client
+type = counter_client
+arguments = localhost 27001
+count = 1
+run = true
+```
+
+You may also notice that we also register **tools* etc. in the above **main** function. Similarly, the configuration file specifies what tools should be started for a given run. 
 
 ```bash
 [core]
 ;tool = simulator
 tool = nativerun
 ```
-
-Then re-run the application (no need to re-compile).
+We may try **nativerun** in this case. Then re-run the application (no need to re-compile).
 
 ```bash
 ~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter
@@ -158,45 +192,9 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 ...
 ```
 
-You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, step, we change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). We create two directories for them respectively; both contain the binary executable and the configuration file config.ini. Here is the **[apps....]** configuration for the server. The difference compared to the original version is to set **[apps.client] run = false**, which means that the client won't execute in this instance.
+You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). We create two directories for them respectively; both contain the binary executable and the configuration file config.ini. We set **[apps.client] run = false** for the server and **[apps.server] run = false** for the client. We also change **localhost** to any machine name where the server is going to be deployed on. After starting the client and the server respectively, you should see the same output as before. You may start the processes in any order or restart some, and things should work fine as RPC in rDSN automatically handles failure and reconnects when necessary.
 
-```bash
-[apps.counter.server]
-name = counter.server
-type = counter_server
-arguments = 
-ports = 27001
-run = true
-
-[apps.client]
-name = client
-type = counter_client
-arguments = localhost 27001
-count = 1
-run = false
-```
-
-Accordingly, we have the following configuration for client. Note we can change **localhost** to any machine name where the server is going to be deployed on.
-
-```bash
-[apps.counter.server]
-name = counter.server
-type = counter_server
-arguments = 
-ports = 27001
-run = false
-
-[apps.client]
-name = client
-type = counter_client
-arguments = localhost 27001
-count = 1
-run = true
-```
-
-After starting the client and the server respectively, you should see the same output as before. You may start the processes in any order or restart some, and things should work fine as RPC in rDSN automatically handles failure and reconnects when necessary.
-
-### STEP 4. Understand what is happening with logging
+### STEP 4. Use Toollet - understand what is happening with logging
 
 Logging is still the most widely adopted mechanism to understand what happens in the system. Instead of manually and intensively writing **printf** in the code, rDSN provides the **tracer** tool with automatic logging. To load the tracer tool, we need to add **tracer** to the **toollets** list under **[core]** section. A toollet is similar to a **tool** like **simulator** and **nativerun**, except that it can co-exist with the other toollets and tools, while **tools** conflict with each other. 
 
@@ -240,9 +238,17 @@ is_trace = true
 is_trace = false
 ```
 
-### STEP 5. Deterministic execution, with all nodes' state in one process and debug w/o worrying about false timeouts
+### STEP 5. View ALL state in a single debugger, and debug w/o worring about false timeouts
 
-Implementing the application logic usually requires many rounds of try-and-error before it can be stabilized. rDSN provides deterministic execution so as to enable as if the developers were developing a single-thread sequential program. 
+A distributed system is composed of multiple nodes. Since rDSN enables all nodes running in one single physical node, we can  pause the whole system in a debugger, and inspect all memory state easily. rDSN provides a special symbol called **dsn_all** for tracking most of the variables in the system (e.g., all app instances, all tools, and the engine). Following is a case showing the global state (not for this case though).
+
+![dsn_all](https://raw.githubusercontent.com/Microsoft/rDSN/master/resources/rdsn-state-all.jpg)
+
+Because we can use **simualtor** as our underlying tool when debugging, which virtualizes the time, we don't need to worry about false timeout at all when pausing and inspecting the memory state in debugger - a common annoying problem when debugging distributed systems. 
+
+### STEP 6. Deterministic execution for easy debugging 
+
+Implementing the application logic usually requires many rounds of try-and-error before it can be stabilized. rDSN provides deterministic execution in simulator so as to repeatedly produce the same state sequence for easy diagnosis.
 
 ```bash
 [core]
@@ -253,10 +259,9 @@ random_seed = 2756568580
 use_given_random_seed = true
 ```
 
-The non-determinism of the whole system is now determined by a single **random_seed** as shown above. By setting **use_given_random_seed = true**, the system is deterministic as long as the random seed does not change. Even better, when paused in the debugger for debugging, developers can look into the **dsn_all** global variable to find the current global state snapshot, and since time is virtualized with simulator, there is no worry about false timeout - a common annoying issue debugging distributed systems in debugger. By this means, rDSN helps developers to do root cause analysis much more efficiently than before.
+The non-determinism of the whole system is now determined by a single **random_seed** as shown above. By setting **use_given_random_seed = true**, the system is deterministic as long as the random seed does not change.
 
-
-### STEP 6. Scale-up the service
+### STEP 7. Scale-up the service
 
 So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rNET_HDR_DSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
 
@@ -306,7 +311,7 @@ rpc_timeout_milliseconds = 500
 rpc_message_channel = RPC_CHANNEL_UDP
 ```
 
-### STEP 7. Systematic test against various failures and scheduling decisions
+### STEP 8. Systematic test against various failures and scheduling decisions
 
 rDSN provides a fault injector together with the simulator to systematically test your system against various failures (e.g., message delay, message lost, task scheduling re-ordering, disk failure, very long task execution), to expose early the possible bugs. Note in this case, we first add an "assert" in our client code to ensure the second read always get the same value as we get with the first add operation when both error codes are ok. Then we set client count in configuration to 2 to see what happens.
 
@@ -369,7 +374,7 @@ If some of the instances expose bugs (by hitting assertions or crashes), the fir
 00:00:00.000(0) system.io-thrd.5d30: env.provider.simulator, simulation.random seed for this round is 225948868
 ```
 
-### STEP 8. Understanding the performance using the profiler tool
+### STEP 9. Understanding the performance using the profiler tool
 
 rDSN provides the profiler toollet to understand the performance of the system: including latency measurement for each kind of RPC calls, and throughput measurements for the thread pools as well as the low level components (e.g., network, disk AIO). Similar to the tracer toollet, here is the way we enable the profiler. We illustrate how to extract the profiling results next using cli tool provided by rDSN.
 
@@ -383,7 +388,7 @@ toollets = profiler
 pause_on_start = false
 ```
 
-### STEP 9. Operate your system with local and remote cli 
+### STEP 10. Operate your system with local and remote cli 
 
 The cli tool provides a console with which developers can get information from all tools (cli exposes API as part of the Tool API interface, so tools can register their commands), and possibly control their behavior (e.g., switch on/off). Both local and remote cli tools are enabled via configuration. Note we also need to ensure logs are dumped to files instead of on-screen to avoid interference with local cli console I/O.
 
@@ -397,7 +402,7 @@ cli_remote = true
 // TODO: cli with fault injection, tracer, and profiler 
 
 
-### STEP 10. Scale-out and replicate the service
+### STEP 11. Scale-out and replicate the service
 
 ```bash
 ~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter.rep replication
@@ -406,11 +411,11 @@ cli_remote = true
 // TODO: more implementation for replication, see /tutorial/counter.replication/counter.server.impl.h/.cpp
 
 
-### STEP 11. Check global correctness using global assertion across nodes
+### STEP 12. Check global correctness using global assertion across nodes
 
 // TODO:
 
-### STEP 12. Handle system overloading using admission controller
+### STEP 13. Handle system overloading using admission controller
 
 A simple approach is to limit the upper bound of the task queue size.
 
@@ -423,12 +428,12 @@ max_input_queue_length = 1024
 
 // TODO: You can also register your own admission controller and set it in the configuration file.
 
-### STEP 13. Plug-in your own low level components (optional)
+### STEP 14. Plug-in your own low level components (optional)
 You probably already notice that there is a configuration above like "[core] logging_factory_name = dsn::tools::screen_logger". In this case, we are specifying that we would like to use the **screen_logger** as our logging provider. You may also change it to "dsn::tools::simple_logger" as a file logger. Or even better, you may already have your own logging system already, and rDSN allows easy integration as follows. 
 
-#### 13.1. Follow the example in **$(rDSN_DIR)/src/tools/common/simple_logger.h/.cpp** to implement a new logging provider by wrapping your existing logger.
+#### 14.1. Follow the example in **$(rDSN_DIR)/src/tools/common/simple_logger.h/.cpp** to implement a new logging provider by wrapping your existing logger.
 
-#### 13.2. In counter.main.cpp, include the header file of what you just implemented, and register the provider to rDSN.
+#### 14.2. In counter.main.cpp, include the header file of what you just implemented, and register the provider to rDSN.
 
 ```C++
  11 int main(int argc, char** argv)
@@ -455,7 +460,7 @@ You probably already notice that there is a configuration above like "[core] log
  32 }
 ```
 
-#### 13.3. In config.ini, specify the logging provider, and it is done. 
+#### 14.3. In config.ini, specify the logging provider, and it is done. 
 
 ```bash
 [core]
@@ -464,7 +469,7 @@ logging_factory_name = new_logger
 
 rDSN is designed to be open, and many of its components can be replaced like this. Check out [here](https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions) to see a lot more and follow the examples under **$(rDSN_DIR)/src/tools/common/** to plug-in your own.
 
-### STEP 14. Connect the service with other languages (optional)
+### STEP 15. Connect the service with other languages (optional)
 
 Although the current rDSN only supports C++ to implement the service code, it allows clients to be in other languages such as Java, C#, Python, or even others. The way it implements those is to allow inter-operation with clients generated by the existing tools such as Apache Thrift (with the same .thrift definition).
 
@@ -484,7 +489,7 @@ For this example, you may define a macro called **DSN_NOT_USE_DEFAULT_SERIALIZAT
 RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
 
-### STEP 15. Open service with multiple ports (optional)
+### STEP 16. Open service with multiple ports (optional)
 
 rDSN also supports opening multiple ports for the same services, and each port may allow different data transmission protocols. Specifically, the message headers can be different, but the data encoding/decoding must be the same (so far). One possible scenario is that we open a dedicated port for external request handling (possibly with a different message protocol). Following is an example where we open two ports for our sample application, and allow both rDSN's message protocol and standard Thrift binary protocol. 
 
@@ -504,5 +509,3 @@ RPC_CHANNEL_TCP = NET_HDR_DSN,dsn::tools::asio_network_provider, 65536
 ; channel = message_format, network_provider_name, buffer_block_size
 RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
-
-
