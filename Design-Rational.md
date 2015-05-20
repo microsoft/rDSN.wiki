@@ -10,5 +10,5 @@ To address this challenge, we finally come to **three design principles**.
 
 * Last but very importantly, rDSN must be open so that developers can do low level optimizations and choose their familiar components whenever they want. However, this should not jeopardize the previous two principles which means the optimization needs to be decoupled from the application logic. 
 
-With these design principles, rDSN introduces a three-layer execution and programming model, for the development of ranging from a single node, a self-contained and distributed service, to an end-to-end workflow atop of many services.
+With these design principles, rDSN introduces a three-layer meta stack, for the development of ranging from a single node, a self-contained and distributed service, to an end-to-end workflow atop of many services.
 
