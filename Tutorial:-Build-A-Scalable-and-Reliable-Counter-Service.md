@@ -34,7 +34,6 @@ generate 'counter.rep/counter.client.h' successfully!
 generate 'counter.rep/counter.code.definition.h' successfully!
 generate 'counter.rep/config.ini' successfully!
 generate 'counter.rep/counter.main.cpp' successfully!
-generate 'counter.rep/counter.makefile' successfully!
 generate 'counter.rep/counter.server.h' successfully!
 generate 'counter.rep/counter.types.h' successfully!
 ...
