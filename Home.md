@@ -1,4 +1,4 @@
-* [Overview](https://github.com/Microsoft/rDSN/blob/master/README.md)
+* [Overview](https://github.com/Microsoft/rDSN/wiki/overview)
 * [Design Rational](https://github.com/Microsoft/rDSN/wiki/Design-Rational)
 * [Installation](https://github.com/Microsoft/rDSN/wiki/Installation)
 * [Programming Rules and FAQ](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)
