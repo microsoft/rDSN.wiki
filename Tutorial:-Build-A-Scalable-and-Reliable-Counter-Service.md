@@ -64,7 +64,7 @@ c:\Projects\rDSN\tutorial\counter.rep\build>cmake .. -G "Visual Studio 12 2013" 
 
 Before running the system, we need to configure the meta server and the replica servers.
 
-'''bash
+```bash
 [apps.client]
 name = client
 type = client
@@ -78,6 +78,7 @@ app_type = counter
 partition_count = 1
 max_replica_count = 3
 '''
+
 Then go to the directory where 'counter.exe' is generated and run; make sure 'config.ini' is also copied there. 
 
 ```bash
