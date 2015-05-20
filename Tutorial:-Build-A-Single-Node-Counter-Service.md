@@ -54,8 +54,6 @@ generate 'counter/counter.main.cpp' successfully!
 generate 'counter/counter.makefile' successfully!
 generate 'counter/counter.server.h' successfully!
 generate 'counter/counter.types.h' successfully!
-generate 'counter/counter.replication.client.h' successfully!
-generate 'counter/counter.replication.server.h' successfully!
 ...
 ```
 An introduction about these files. 
@@ -64,7 +62,6 @@ An introduction about these files.
 * config.ini - configuration file specifying what are the **role instances** for services and tools for a particular running process.
 * counter.code.definition.h - defines the event/task code for the RPC calls.
 * counter.client/server.h - define the server and client classes for counter service. 
-* counter.replication.client/server.h - define the replicated version of server and client classes for counter service.
 * counter.app.example.h - an example wrapper about how to put single/multiple client/server into service apps.
 * counter.types.h - how to marshall and unmarshall the request/response messages across network using rDSN's internal binary encoding/decoding. You may also use the ones from Thrift (more).
 * CMakeLists.txt - file for cmake.
