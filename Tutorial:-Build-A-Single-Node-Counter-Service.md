@@ -14,9 +14,9 @@ We will develop & operate a counter service here and go through many of rDSN's f
 * STEP 10. [Operate your system with local and remote cli ](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-10-operate-your-system-with-local-and-remote-cli)
 * STEP 11. Check global correctness using global assertion across nodes
 * STEP 12. Handle system overloading using admission controller
-* STEP 13. Plug-in your own low level components (optional)
-* STEP 14. Connect the service with other languages (optional)
-* STEP 15. Open service with multiple ports (optional)
+* STEP 13. [Plug-in your own low level components (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-13-plug-in-your-own-low-level-components-optional)
+* STEP 14. [Connect the service with other languages (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-14-connect-the-service-with-other-languages-optional)
+* STEP 15. [Open service with multiple ports (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-15-open-service-with-multiple-ports-optional)
 
 
 ### STEP 1. Write the service interface and run!
