@@ -11,7 +11,7 @@ I am a [developer](https://github.com/Microsoft/rDSN/wiki/overview#developers-a-
 * Have concerns? [=>](https://github.com/Microsoft/rDSN/Wiki/Overview#quick-development-and-flexible-deployment-with-concerns-addressed)
 
 ###### Built-in three-layer meta stack for quickly building distributed systems with support from [a growing set of tools and frameworks](https://github.com/Microsoft/rDSN/wiki/Available-Tools-Policies-and-Frameworks)
- * Layer 1: [quick service development](https://github.com/Microsoft/rDSN/Wiki/Overview#quick-development-and-flexible-deployment-with-concerns-addressed), plus with support from many tools and policies: simulation, fault injection, tracing, profiling, replay, throttling, ...  (see [Tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service))
+ * Layer 1: [quick service development](https://github.com/Microsoft/rDSN/wiki/overview#quick-development-and-flexible-deployment-with-concerns-addressed), plus with support from many tools and policies: simulation, fault injection, tracing, profiling, replay, throttling, ...  (see [Tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service))
  
  ![rDSN-layer1](https://raw.githubusercontent.com/Microsoft/rDSN/master/resources/rdsn-layer1.jpg)
  * Layer 2: to a partitioned? and replicated? service with simple configuration and minor further development cost
@@ -24,7 +24,7 @@ I am a [developer](https://github.com/Microsoft/rDSN/wiki/overview#developers-a-
 
 ###### Quick development and flexible deployment (with concerns addressed)
  * multiple-platform support (Linux, Windows, Mac)
- * [quick prototyping](https://github.com/Microsoft/rDSN/wiki/https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-1-write-the-service-interface-and-run) via code generation with Thrift and Protocol Buffer, extensible for others
+ * compatible code generation with Thrift and Protocol Buffer, extensible for others
  * [enhanced RPC library](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-14-connect-the-service-with-other-languages-optional) with multi-port, multi-channel, multi-language-client support
  * adapt to your own environment, or rDSN does not perform good enough? rDSN is highly extensible that you can always [plugin your own](https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions#component-providers) low level constructs (network, logging, task queue, lock, performanc counter etc.)
  * [flexible deployment]((https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-3-run-with-the-native-runtime-and-deployment)) - single executable, multiple roles, multiple instances
