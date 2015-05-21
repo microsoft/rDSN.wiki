@@ -1,4 +1,4 @@
-rDSN is designed to be extremely customizable and extensible to satisfy the following needs.
+rDSN is designed to be customizable and extensible to satisfy the following needs.
 
 * Fit rDSN based applications into existing cluster operation systems, by adopting their performance counters, logging libraries, etc.
 * Adopt libraries with even higher performance, e.g., RDMA-based network libraries, specially optimized locks, task queues, etc.
