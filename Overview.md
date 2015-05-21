@@ -7,7 +7,11 @@ I am a [developer](https://github.com/Microsoft/rDSN/wiki/overview#developers-a-
 
 ##### Developers: a framework for quickly building and managing high performance and robust distributed systems.
 
-* Why should I use rDSN? [=>](https://github.com/Microsoft/rDSN/wiki/overview#built-in-three-layer-meta-stack-for-quickly-building-distributed-systems-with-support-from-a-growing-set-of-tools-and-frameworks)
+* Highlights ([more](https://github.com/Microsoft/rDSN/wiki/overview#built-in-three-layer-meta-stack-for-quickly-building-distributed-systems-with-support-from-a-growing-set-of-tools-and-frameworks))
+ * compatible code generation via Apache Thrift and Google Protocol Buffer
+ * automatic test against various failures and scheduling decisions with reproducable bug
+ * flexiable to plugin your own module to adapt to existing culture or for higher performance
+ * automatically turn single-node service to a scalable and reliable service with built-in replication
 * Have concerns? [=>](https://github.com/Microsoft/rDSN/wiki/overview#quick-development-and-flexible-deployment-with-concerns-addressed)
 
 ###### Built-in three-layer meta stack for quickly building distributed systems with support from [a growing set of tools and frameworks](https://github.com/Microsoft/rDSN/wiki/Available-Tools-Policies-and-Frameworks)
