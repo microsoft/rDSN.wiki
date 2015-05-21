@@ -9,7 +9,7 @@
  * [Plugin My Own Network Implementation for Higher Performance](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Plugin-A-New-Network-Implementation)
  * [Plugin A Cooperative Scheduler for Deterministic Execution](https://github.com/Microsoft/rDSN/wiki/Tutorial:-How-to-Implement-A-Coorperative-Scheduler)
  * [Plugin A Fault Injector for Network](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Network-Fault-Injection)
-* [Built-in Tools, Runtime Policies and Distributed Frameworks](https://github.com/Microsoft/rDSN/wiki/Available-Tools,-Policies-and-Frameworks)
+* [Built-in Tools, Runtime Policies and Distributed Frameworks](https://github.com/Microsoft/rDSN/wiki/Available-Tools-Policies-and-Frameworks)
 * [Tool API for rDSN Extensions] (https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions)
 * [Contribute to rDSN](https://github.com/Microsoft/rDSN/wiki/Contribute)
 
