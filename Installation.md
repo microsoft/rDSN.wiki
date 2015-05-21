@@ -4,7 +4,27 @@ rDSN has been built and tested on the following platforms:
 
 1. Ubuntu 14.04 LTS with gcc 4.8.2
 
+```bash
+~$ sudo apt-get install build-essential
+~$ sudo apt-get install cmake
+~$ sudo apt-get install php5-cli
+~$ sudo apt-get install libboost-all-dev
+~/projects/rdsn$ mkdir mybuilddir
+~/projects/rdsn$ cd mybuilddir
+~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+~/projects/rdsn/mybuilddir$ sudo make install
+```
+
 2. Mac OS X Yosemite with Apple LLVM version 6.1.0
+```bash
+~$ brew install --env=std cmake
+~$ brew install --env=std php
+~$ brew install --env=std boost
+~/projects/rdsn$ mkdir mybuilddir
+~/projects/rdsn$ cd mybuilddir
+~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+~/projects/rdsn/mybuilddir$ sudo make install
+```
 
 3. Windows 8.1/Server 2012 R2 with Visual Studio 2013.
 
