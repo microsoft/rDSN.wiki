@@ -1,8 +1,6 @@
-### Overview
+rDSN has been built on the following platforms, and here are the quick summaries.
 
-rDSN has been built and tested on the following platforms:
-
-1. Ubuntu 14.04 LTS with gcc 4.8.2
+###### Ubuntu 14.04 LTS with gcc 4.8.2
 
 ```bash
 ~$ sudo apt-get install build-essential
@@ -15,8 +13,9 @@ rDSN has been built and tested on the following platforms:
 ~/projects/rdsn/mybuilddir$ sudo make install
 ```
 
-2. Mac OS X Yosemite with Apple LLVM version 6.1.0
+###### Mac OS X Yosemite with Apple LLVM version 6.1.0
 ```bash
+install Xcode
 ~$ brew install --env=std cmake
 ~$ brew install --env=std php
 ~$ brew install --env=std boost
@@ -26,10 +25,22 @@ rDSN has been built and tested on the following platforms:
 ~/projects/rdsn/mybuilddir$ sudo make install
 ```
 
-3. Windows 8.1/Server 2012 R2 with Visual Studio 2013.
+###### Windows 8.1/Server 2012 R2 with Visual Studio 2013.
+```bash
+install Visual Studio 2013
+install cmake
+install php
+install boost library
+c:\Projects\rDSN> "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
+c:\Projects\rDSN> mkdir mybuilddir
+c:\Projects\rDSN> cd mybuilddir
+c:\Projects\rDSN/mybuilddir> cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
+c:\Projects\rDSN/mybuilddir> nmake install
+```
 
 Though not tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
 
+***
 
 ### Prerequisites
 
