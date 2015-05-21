@@ -7,6 +7,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~$ sudo apt-get install cmake
 ~$ sudo apt-get install php5-cli
 ~$ sudo apt-get install libboost-all-dev
+~/projects$ git clone https://github.com/Microsoft/rdsn.git
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
 ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
@@ -19,6 +20,7 @@ install Xcode
 ~$ brew install --env=std cmake
 ~$ brew install --env=std php
 ~$ brew install --env=std boost
+~/projects$ git clone https://github.com/Microsoft/rdsn.git
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
 ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
@@ -31,11 +33,12 @@ install Visual Studio 2013
 install cmake
 install php
 install boost library
+c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
 c:\Projects\rDSN> mkdir mybuilddir
 c:\Projects\rDSN> cd mybuilddir
 c:\Projects\rDSN/mybuilddir> cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
-c:\Projects\rDSN/mybuilddir> nmake install
+c:\Projects\rDSN\mybuilddir> nmake install
 ```
 
 Though not tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
