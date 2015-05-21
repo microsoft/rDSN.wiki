@@ -41,7 +41,7 @@ service counter
 
 ##### STEP 1.2
 
-Use our tool dsn.cg.sh or dsn.cg.bat to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name% of where dsn.cg is installed (done by default now).
+Use our tool dsn.cg.sh or dsn.cg.bat to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where dsn.cg is installed (done by default now).
 
 ```bash
 ~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter
