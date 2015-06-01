@@ -57,8 +57,30 @@ register_component_provider<sim_network_provider>("dsn::tools::sim_network_provi
 
 ### STEP 3. use your network
 
-A simple approach is to specify ...
+Specify the network provider in your configuration file as follows. At client side for each service app:
 
-A sample integrating boost asio is [here](https://github.com/Microsoft/rDSN/blob/master/src/tools/common/net_provider.h) 
+```bash
+[apps.client]
+RPC_CHANNEL_TCP = dsn::tools::asio_network_provider, 65536
+RPC_CHANNEL_UDP = dsn::tools::asio_network_provider, 65536
+```
+rDSN will create a whole set of network clients using the above settings for each <message header format, network message channel>. For each type of RPC calls, you can further specify the channel and message header format for them. 
 
-Detailed tutorial coming later~
+```bash
+[task.default]
+rpc_call_channel = RPC_CHANNEL_TCP
+rpc_call_header_format = NET_HDR_DSN
+
+[task.RPC_FD_BEACON]
+rpc_call_channel = RPC_CHANNEL_UDP
+```
+
+At server side for each listening port:
+
+```bash
+[network.34601]
+; channel = network_header_format, network_provider_name, buffer_block_size
+RPC_CHANNEL_TCP = NET_HDR_DSN, dsn::tools::asio_network_provider, 65536
+```
+Need to be careful that they are matched so that the network can be connected and handled appropriately.
+
