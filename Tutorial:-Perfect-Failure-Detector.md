@@ -49,7 +49,7 @@ disk_write_fail_ratio = 0.01
 
 * Standalone server versus shared server (resource interference)
 
-Fault injection also provides options about the network and CPU interference etc.
+Fault injection also provides options about the network, disk, and CPU interference etc.
 
 ```bash
 [task.default]
@@ -58,11 +58,14 @@ rpc_message_delay_ms_max = 1000
 disk_io_delay_ms_min = 1
 disk_io_delay_ms_max = 20
 execution_extra_delay_us_max = 0
+
+[task.LPC_GENERATE_THUMBNAIL]
+execution_extra_delay_us_max = 100000
 ```
 
 * Automated exploration of the combinations above
 
-When fault injection is on, and thread number is set to be larger than 1. The system gets enough complexities, and rDSN can help systematically explores the various combinations.
+When fault injection is on, and thread number is set to be larger than 1. The system gets enough complexities, and rDSN can help systematically explores the various combinations, including all the faults, message orders, and thread scheduling decisions.
 
 ```bash
 
