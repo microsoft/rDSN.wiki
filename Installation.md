@@ -42,6 +42,7 @@ c:\Projects\rDSN> "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvars
 c:\Projects\rDSN> mkdir mybuilddir
 c:\Projects\rDSN> cd mybuilddir
 c:\Projects\rDSN/mybuilddir> cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
+c:\Projects\rDSN\mybuilddir> nmake
 c:\Projects\rDSN\mybuilddir> nmake install
 ```
 
