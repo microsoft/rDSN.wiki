@@ -34,9 +34,11 @@ install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by 
 ###### Windows 8.1/Server 2012 R2 with Visual Studio 2013.
 install [Visual Studio 2013](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
 
-install cmake
-install php
-install boost library
+install [cmake](http://www.cmake.org/download/)
+
+install [php](http://windows.php.net/download#php-5.6)
+
+install [boost library](http://sourceforge.net/projects/boost/files/boost-binaries/1.57.0/)
 ```bash
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
