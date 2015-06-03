@@ -18,7 +18,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ###### Mac OS X Yosemite with Apple LLVM version 6.1.0
 install [Xcode](https://itunes.apple.com/us/app/xcode/id497799835?mt=12)
 
-install HomeBrew
+install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by default.
 ```bash
 ~$ brew install --env=std cmake
 ~$ brew install --env=std php
