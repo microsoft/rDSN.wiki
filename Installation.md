@@ -25,6 +25,7 @@ install Xcode
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
 ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+~/projects/rdsn/mybuilddir$ make
 ~/projects/rdsn/mybuilddir$ sudo make install
 ```
 
