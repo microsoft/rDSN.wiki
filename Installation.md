@@ -4,6 +4,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 
 ```bash
 ~$ sudo apt-get install build-essential
+~$ sudo apt-get install git
 ~$ sudo apt-get install cmake
 ~$ sudo apt-get install php5-cli
 ~$ sudo apt-get install libboost-all-dev
@@ -33,6 +34,8 @@ install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by 
 
 ###### Windows 8.1/Server 2012 R2 with Visual Studio 2013.
 install [Visual Studio 2013](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
+
+install [GitHub Windows](https://windows.github.com/)
 
 install [cmake](http://www.cmake.org/download/)
 
