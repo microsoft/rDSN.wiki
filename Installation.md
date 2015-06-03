@@ -32,11 +32,12 @@ install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by 
 ```
 
 ###### Windows 8.1/Server 2012 R2 with Visual Studio 2013.
-```bash
-install Visual Studio 2013
+install [Visual Studio 2013](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
+
 install cmake
 install php
 install boost library
+```bash
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" amd64
 c:\Projects\rDSN> mkdir mybuilddir
@@ -58,7 +59,7 @@ Though not tested, we assume rDSN can run on most platforms across Linux, Mac an
 
         ~$ sudo apt-get install build-essential
 
-2. Mac OS X. Please install the latest [Xcode](https://developer.apple.com/xcode/) from Mac App Store. We also recommend [Homebrew](http://brew.sh/) for handily handling dependent packages. Homebrew will install those packages to '/usr/local' by default.
+2. Mac OS X. Please install the latest [Xcode](https://developer.apple.com/xcode/) from Mac App Store. We also recommend [Homebrew](http://brew.sh/) for handily handling dependent packages. Homebrew as well as those packages will be installed to '/usr/local' by default.
 
 3. Windows. Both Visual Studio 2012 and 2013 are supported, and a free version of Visual Studio Community 2013 could be found [here](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
 
