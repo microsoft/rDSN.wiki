@@ -41,7 +41,7 @@ service counter
 
 ##### STEP 1.2
 
-Use our tool dsn.cg.sh or dsn.cg.bat to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where dsn.cg is installed (done by default now).
+Use our tool ```dsn.cg.sh``` or ```dsn.cg.bat``` from the **installation** directory to generate code from the above file (**DO NOT USE ```dsn.cg``` FROM ```$(DSN_ROOT)/bin``` or THERE WILL BE LINK ERROR**). Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where ```dsn.cg``` is installed (done by default now).
 
 ```bash
 ~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter
@@ -394,6 +394,7 @@ cli_remote = true
 ```
 
 // TODO: cli with fault injection, tracer, and profiler 
+By using local or remote cli (via our bin tool ```dsn.cli```), you can get a console to query and/or control the local/remote processes. Note when using the remote cli, you need to use ```[core]tool=nativerun``` so remote cli can connect to it. On both cases, simply type 'help' to start.
 
 ### STEP 11. Check global correctness using global assertion across nodes
 
