@@ -1,7 +1,6 @@
 rDSN has been built on the following platforms, and here are the quick summaries.
 
-###### Ubuntu 14.04 LTS with gcc 4.8.2
-
+###### Ubuntu 14.04 LTS X86_64 with gcc 4.8.2
 ```bash
 ~$ sudo apt-get install build-essential
 ~$ sudo apt-get install git
