@@ -1,6 +1,6 @@
 rDSN has been built on the following platforms, and here are the quick summaries.
 
-###### Ubuntu 14.04 LTS X86_64 with gcc 4.8.2
+###### Ubuntu 14.04 LTS x86_64 with gcc 4.8.2
 ```bash
 ~$ sudo apt-get install build-essential
 ~$ sudo apt-get install git
@@ -26,7 +26,21 @@ install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by 
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
-~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn -DBOOST_INCLUDEDIR=/usr/local/include
+~/projects/rdsn/mybuilddir$ make
+~/projects/rdsn/mybuilddir$ sudo make install
+```
+
+###### FreeBSD 10.1 x86_64 with clang 3.4.1
+```bash
+~$ sudo pkg install git
+~$ sudo pkg install cmake
+~$ sudo pkg install php5
+~$ sudo pkg install boost-all
+~/projects$ git clone https://github.com/Microsoft/rdsn.git
+~/projects/rdsn$ mkdir mybuilddir
+~/projects/rdsn$ cd mybuilddir
+~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn -DBOOST_INCLUDEDIR=/usr/local/include
 ~/projects/rdsn/mybuilddir$ make
 ~/projects/rdsn/mybuilddir$ sudo make install
 ```
@@ -51,7 +65,7 @@ c:\Projects\rDSN\mybuilddir> nmake
 c:\Projects\rDSN\mybuilddir> nmake install
 ```
 
-Though not tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
+Though not well tested, we assume rDSN can run on most platforms across Linux, Mac and Windows.
 
 ***
 
