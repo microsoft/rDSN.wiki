@@ -1,5 +1,7 @@
 We will continue using the [counter](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service) example and turn it from a single node service to a partitioned and replicated service for scalability and reliability. A more serious case is [RocksDB](https://github.com/imzhenyu/rocksdb.replicated).
 
+Many people asked about what kinds of replication protocol we're using. Currently, our protocol largely follows [PacificA](http://research.microsoft.com/apps/pubs/default.aspx?id=66814). 
+
 ### STEP 1. Code generation
 
 Code generation is very similar to what we do for the single-node service development before, except for the following two minor additions.
