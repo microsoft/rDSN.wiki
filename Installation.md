@@ -111,8 +111,11 @@ Though not well tested, we assume rDSN can run on most platforms across Linux, M
 
         ~$ brew install --env=std php
 
+3. FreeBSD
 
-3. Windows. Download the executable package from [here](http://windows.php.net/download#php-5.6), and make sure that **php could be reachable through the PATH environment variable**.
+        ~$ sudo pkg install php5
+
+4. Windows. Download the executable package from [here](http://windows.php.net/download#php-5.6), and make sure that **php could be reachable through the PATH environment variable**.
 
 #### Boost C++ Library
 
@@ -123,6 +126,10 @@ Though not well tested, we assume rDSN can run on most platforms across Linux, M
 2. Mac OS X. [Homebrew](http://brew.sh/) is recommended:
 
         ~$ brew install --env=std boost
+
+1. Ubuntu
+
+        ~$ sudo pkg install boost-all
 
 3. Windows. The [prebuilt 1.57.0 windows binaries](http://sourceforge.net/projects/boost/files/boost-binaries/1.57.0/) is recommended instead of manual build. E.g. if the user would like to build 64 bit rDSN using Visual Studio 2013, the file boost_1_57_0-msvc-12.0-64.exe in that prebuilt directory is needed. **Suppose the boost library is installed in 'c:\boost_1_57_0'**.
 
@@ -156,11 +163,15 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
 
         ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn -DBOOST_INCLUDEDIR=/usr/local/include
 
-    c. Windows using Visual Studio 2013
+    c. FreeBSD
+
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn -DBOOST_INCLUDEDIR=/usr/local/include
+
+    d. Windows using Visual Studio 2013
 
         ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "Visual Studio 12 2013 Win64"
 
-    d. Windows using nmake
+    e. Windows using nmake
 
         ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
 
@@ -180,7 +191,7 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
 
     a. UNIX
 
-        ~/projects/rdsn/mybuilddir$ make install
+        ~/projects/rdsn/mybuilddir$ sudo make install
 
     b. Windows using nmake
 
