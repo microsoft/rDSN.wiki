@@ -79,7 +79,11 @@ Though not well tested, we assume rDSN can run on most platforms across Linux, M
 
 2. Mac OS X. Please install the latest [Xcode](https://developer.apple.com/xcode/) from Mac App Store. We also recommend [Homebrew](http://brew.sh/) for handily handling dependent packages. Homebrew as well as those packages will be installed to '/usr/local' by default.
 
-3. Windows. Both Visual Studio 2012 and 2013 are supported, and a free version of Visual Studio Community 2013 could be found [here](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
+3. FreeBSD. Clang 3.4.1 is installed by default on FreeBSD 10.1 x86_64. You need to install 'git':
+
+        ~$ sudo pkg install git
+
+4. Windows. Both Visual Studio 2012 and 2013 are supported, and a free version of Visual Studio Community 2013 could be found [here](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
 
 #### CMake
 
