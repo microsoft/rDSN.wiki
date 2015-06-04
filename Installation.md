@@ -93,8 +93,11 @@ Though not well tested, we assume rDSN can run on most platforms across Linux, M
 
         ~$ brew install --env=std cmake
 
+3. FreeBSD
 
-3. Windows. Download the executable package from [here](http://www.cmake.org/download/), and make sure that **cmake could be reachable through the PATH environment variable**.
+        ~$ sudo pkg install cmake
+
+4. Windows. Download the executable package from [here](http://www.cmake.org/download/), and make sure that **cmake could be reachable through the PATH environment variable**.
 
 #### PHP
 
@@ -151,7 +154,7 @@ We use here the command-line, non-interactive CMake interface. Suppose later you
 
     b. Mac OS X
 
-        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn
+        ~/projects/rdsn/mybuilddir$ cmake .. -DCMAKE_INSTALL_PREFIX=/opt/rdsn -DBOOST_INCLUDEDIR=/usr/local/include
 
     c. Windows using Visual Studio 2013
 
