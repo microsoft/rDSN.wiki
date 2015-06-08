@@ -4,11 +4,11 @@ We summarize the requirements and it turns out that we need to answer a basic qu
 
 To address this challenge, we finally come to **three design principles**. 
 
-* rDSN must be able to monitor and manipulate **all** the dependencies and non-determinisms in the system, to avoid the reliability problem. We are therefore against the usage of benign data races in your code, except those self-contained high-performance data structures, with which we may lose some of the capabilities in rDSN.
+* rDSN must be able to monitor and manipulate **all** the dependencies and non-determinisms in the system, with the appropriate abstraction level, so as to avoid the reliability problem and fix the semantic gap. We are therefore against the usage of benign data races in your code, except those self-contained high-performance data structures, with which we may lose some of the capabilities in rDSN.
 
-* We need to reduce the system complexities by letting the developers focus on their business logic rather than handling distributed complications. This will dramatically reduce the reasoning space for the developers when something goes wrong. 
+* Decouple the development of applications, frameworks and tools, so that they can be integrated transparently. The goal is to have a well-defined dependency contract among those large pieces. This will dramatically reduce the reasoning space for the developers when something goes wrong. 
 
-* Last but very importantly, rDSN must be open so that developers can do low level optimizations and choose their familiar components whenever they want. However, this should not jeopardize the previous two principles which means the optimization needs to be decoupled from the application logic. 
+* Last but very importantly, rDSN must be highly extensible so that developers can do low level optimizations and choose their familiar components whenever they want. However, this should not jeopardize the previous two principles which means the optimization needs to be decoupled from the application logic. 
 
 With these design principles, rDSN introduces a three-layer meta stack, for the development of ranging from a single node, a self-contained and distributed service, to an end-to-end workflow atop of many services.
 
