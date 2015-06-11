@@ -63,6 +63,7 @@ An introduction about these files.
 * counter.client/server.h - define the server and client classes for counter service. 
 * counter.app.example.h - an example wrapper about how to put single/multiple client/server into service apps.
 * counter.types.h - how to marshall and unmarshall the request/response messages across network using rDSN's internal binary encoding/decoding. You may also use the ones from Thrift (more).
+* counter.check.h/.cpp - sketch for writing cross-nodes global assertions.
 * CMakeLists.txt - file for cmake.
 
 ##### STEP 1.3
@@ -75,7 +76,7 @@ Build and run
 ~/projects/rdsn/tutorial/counter/build$ cmake ..
 ~/projects/rdsn/tutorial/counter/build$ make -j
 ~/projects/rdsn/tutorial/counter/build$ cd bin/counter
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
 unknown: simulation.random seed for this round is -970799620
 ... exec RPC_COUNTER_COUNTER_READ ... (not implemented)
 call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
@@ -123,7 +124,7 @@ To integrate the new class into the real execution, we need to change the member
 ```
 After re-compiling and executing the program, we get:
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
 unknown: simulation.random seed for this round is -1139212112
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
@@ -153,7 +154,7 @@ int main(int argc, char** argv)
 When for the real execution, what roles and how many instances for each role as well as their arguments are specified in the configuration file. The following configuration starts one server and one client for the given process.
 
 ```bash
-[apps.counter.server]
+[apps.server]
 name = server
 type = counter_server
 arguments = 
@@ -178,7 +179,7 @@ tool = nativerun
 We may try **nativerun** in this case. Then re-run the application (no need to re-compile).
 
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_ADD end, return 2, err = ERR_SUCCESS
@@ -186,7 +187,12 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 ...
 ```
 
-You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). We create two directories for them respectively; both contain the binary executable and the configuration file config.ini. We set **[apps.client] run = false** for the server and **[apps.server] run = false** for the client. We also change **localhost** to any machine name where the server is going to be deployed on. After starting the client and the server respectively, you should see the same output as before. You may start the processes in any order or restart some, and things should work fine as RPC in rDSN automatically handles failure and reconnects when necessary.
+You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we can change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). Or, we can simply use the following commands to start the client and server respectively in two separated processes. Note in this case ```[core]tool = nativerun``` must be set to ensure they can communicate with each other.
+
+```bash
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini server
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini client
+```
 
 ### STEP 4. Use Toollet - understand what is happening with logging
 
@@ -250,10 +256,9 @@ tool = simulator
 
 [tools.simulator]
 random_seed = 2756568580
-use_given_random_seed = true
 ```
 
-The non-determinism of the whole system is now determined by a single **random_seed** as shown above. By setting **use_given_random_seed = true**, the system is deterministic as long as the random seed does not change.
+The non-determinism of the whole system is now determined by a single ```random_seed``` as shown above. When the seed is non-zero, the system is deterministic as long as the random seed does not change. When the seed is zero, the system is non-deterministic. 
 
 ### STEP 7. Scale-up the service
 
@@ -356,8 +361,7 @@ toollets = tracer, fault_injector
 ; logging_factory_name = dsn::tools::screen_logger
 
 [tools.simulator]
-random_seed = -1438568420
-use_given_random_seed = false
+random_seed = 0
 ```
 
 Note despite that we have multiple threads in the server serving the requests, the simulator can still run the whole system as if it were a single thread to ensure a deterministic execution. We set **use_given_random_seed = false** in this case, so each run of the system is a different sequence. We usually start many runs simultaneously to speed-up the test. An example can be find [here](https://github.com/Microsoft/rDSN/blob/master/src/apps/replication/exe/test.cmd) which we use for testing our replication framework.
