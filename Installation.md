@@ -7,6 +7,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~$ sudo apt-get install cmake
 ~$ sudo apt-get install php5-cli
 ~$ sudo apt-get install libboost-all-dev
+~$ sudo apt-get install libaio-dev
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
