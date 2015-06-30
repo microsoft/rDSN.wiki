@@ -57,12 +57,19 @@ register_component_provider<sim_network_provider>("dsn::tools::sim_network_provi
 
 ### STEP 3. use your network
 
-Specify the network provider in your configuration file as follows. At client side for each service app:
+Specify the network provider in your configuration file as follows. For each service app:
 
 ```bash
-[apps.client]
-RPC_CHANNEL_TCP = dsn::tools::asio_network_provider, 65536
-RPC_CHANNEL_UDP = dsn::tools::asio_network_provider, 65536
+[apps.default]
+network.client.RPC_CHANNEL_TCP = dsn::tools::sim_network_provider, 65536
+network.client.RPC_CHANNEL_UDP = dsn::tools::sim_network_provider, 65536
+network.server.0.RPC_CHANNEL_TCP = NET_HDR_DSN, dsn::tools::sim_network_provider, 65536
+network.server.0.RPC_CHANNEL_UDP = NET_HDR_DSN, dsn::tools::sim_network_provider, 65536
+
+[apps.replica]
+ports = 30601,30602
+network.server.30601.RPC_CHANNEL_TCP = NET_HDR_DSN, dsn::tools::sim_network_provider, 65536
+network.server.30602.RPC_CHANNEL_TCP = NET_HDR_THRIFT, dsn::tools::asio_network_provider, 65536
 ```
 rDSN will create a whole set of network clients using the above settings for each <message header format, network message channel>. For each type of RPC calls, you can further specify the channel and message header format for them. 
 
@@ -75,12 +82,4 @@ rpc_call_header_format = NET_HDR_DSN
 rpc_call_channel = RPC_CHANNEL_UDP
 ```
 
-At server side for each listening port:
-
-```bash
-[network.34601]
-; channel = network_header_format, network_provider_name, buffer_block_size
-RPC_CHANNEL_TCP = NET_HDR_DSN, dsn::tools::asio_network_provider, 65536
-```
-Need to be careful that they are matched so that the network can be connected and handled appropriately.
 
