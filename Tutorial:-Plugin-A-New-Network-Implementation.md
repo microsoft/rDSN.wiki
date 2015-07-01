@@ -57,7 +57,7 @@ register_component_provider<sim_network_provider>("dsn::tools::sim_network_provi
 
 ### STEP 3. use your network
 
-Specify the network provider in your configuration file as follows. For each service app:
+Specify the network provider in your configuration file as follows; note rDSN supports multiple networks running concurrently with different configurations. For each service app:
 
 ```bash
 [apps.default]
@@ -71,7 +71,7 @@ ports = 30601,30602
 network.server.30601.RPC_CHANNEL_TCP = NET_HDR_DSN, dsn::tools::sim_network_provider, 65536
 network.server.30602.RPC_CHANNEL_TCP = NET_HDR_THRIFT, dsn::tools::asio_network_provider, 65536
 ```
-rDSN will create a whole set of network clients using the above settings for each <message header format, network message channel>. For each type of RPC calls, you can further specify the channel and message header format for them. 
+rDSN will create a whole set of network servers and clients using the above settings accordingly. For each type of RPC (client) calls, you can further specify the channel and message header format for them. 
 
 ```bash
 [task.default]
