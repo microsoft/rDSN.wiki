@@ -240,7 +240,7 @@ is_trace = false
 
 ### STEP 5. View ALL state in a single debugger, and debug w/o worring about false timeouts
 
-A distributed system is composed of multiple nodes. Since rDSN enables all nodes running in one single physical node, we can  pause the whole system in a debugger, and inspect all memory state easily. rDSN provides a special symbol called **dsn_all** for tracking most of the variables in the system (e.g., all app instances, all tools, and the engine). Following is a case showing the global state (not for this case though).
+A distributed system is composed of multiple nodes. Since rDSN enables all nodes running in one single physical node, we can  pause the whole system in a debugger, and inspect all memory state easily. rDSN provides a special symbol called **dsn_all** (or **dsn_all** and **dsn_apps** in the future) for tracking most of the variables in the system (e.g., all app instances, all tools, and the engine). Following is a case showing the global state (not for this case though).
 
 ![dsn_all](https://raw.githubusercontent.com/Microsoft/rDSN/master/resources/rdsn-state-all.jpg)
 
