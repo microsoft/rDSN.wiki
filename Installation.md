@@ -32,12 +32,12 @@ install [HomeBrew](http://brew.sh/), which will be installed to '/usr/local' by 
 ~/projects/rdsn/mybuilddir$ sudo make install
 ```
 
-###### FreeBSD 10.1 x86_64 with clang 3.4.1
+###### FreeBSD 10.2 x86_64 with clang 3.4.1
 ```bash
 ~$ sudo pkg install git
 ~$ sudo pkg install cmake
 ~$ sudo pkg install php5
-~$ sudo pkg install boost-all
+~$ sudo pkg install boost-libs
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
 ~/projects/rdsn$ mkdir mybuilddir
 ~/projects/rdsn$ cd mybuilddir
