@@ -41,10 +41,10 @@ service counter
 
 ##### STEP 1.2
 
-Use our tool ```dsn.cg.sh``` or ```dsn.cg.bat``` from the **installation** directory to generate code from the above file (**DO NOT USE ```dsn.cg``` FROM ```$(DSN_ROOT)/bin``` or THERE WILL BE LINK ERROR**). Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where ```dsn.cg``` is installed (done by default now).
+Use our tool ```dsn.cg.sh``` or ```dsn.cg.bat``` from the **installation** directory to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where ```dsn.cg``` is installed (done by default now).
 
 ```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter
+~/projects/rdsn/tutorial$ dsn.cg.sh cpp counter counter.thrift  single
 generate 'counter/CMakeLists.txt' successfully!
 generate 'counter/counter.app.example.h' successfully!
 generate 'counter/counter.client.h' successfully!
@@ -99,13 +99,13 @@ In order to plug-in the real application logic, we need to write a new service c
  6 class counter_service_impl : public counter_service
  7 {
  8 public:
- 9    virtual void on_add(const ::dsn::example::count_op& op, ::dsn::service::rpc_replier<int32_t>& reply)
+ 9    virtual void on_add(const ::dsn::example::count_op& op, ::dsn::rpc_replier<int32_t>& reply)
 10    {
 11        auto result = (_counters[op.name] += op.operand);
 12        reply(result);
 13    }
 14
-15    virtual void on_read(const std::string& name, ::dsn::service::rpc_replier<int32_t>& reply)
+15    virtual void on_read(const std::string& name, ::dsn::rpc_replier<int32_t>& reply)
 16    {
 17        auto it = _counters.find(name);
 18        auto result = it != _counters.end() ? it->second : 0;
