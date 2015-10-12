@@ -262,7 +262,7 @@ The non-determinism of the whole system is now determined by a single ```random_
 
 ### STEP 7. Scale-up the service
 
-So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock**. In rNET_HDR_DSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
+So far, we are using only 1 thread for serving the client requests because **RPC_COUNTER_COUNTER_ADD** and **RPC_COUNTER_COUNTER_READ** requests are handled by the **default** thread pool, and in the configuration file, we have **[threadpool.THREAD_POOL_DEFAULT] worker_count = 1**. To scale up the service, we increase the number of threads to 4. However, the service handlers in **counter.service.impl.h** must also be made thread safe, by using a lock with type **::dsn::service::zrwlock_nr**. In rNET_HDR_DSN, all non-deterministic behaviors must be implemented using rDSN's service API (see [here](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)). However, if you are in favor of some other reader-writer locks, you can still use them by integrating them as rwlock providers as we do with logging providers above.
 
 ```C++
  10 virtual void on_add(const ::dsn::example::count_op& op, ::dsn::service::rpc_replier<int32_t>& reply)
@@ -281,7 +281,7 @@ So far, we are using only 1 thread for serving the client requests because **RPC
  23 }
  24
  25 private:
- 26 ::dsn::service::zrwlock _lock;
+ 26 ::dsn::service::zrwlock_nr _lock;
 ```
 
 Another approach without using locks is to partition the counter name space so that the **ADD** and **READ** with the same counter name will always be executed by a same thread. rDSN supports this by introducing **partitioned** thread pools, which is simply enabled by setting **[threadpool.SOME_POOL_CODE] partitioned = true**. When emitting a task to be handled by a partitioned thread pool, a **hash** value needs to be specified so that the thread with index **hash % worker_count** will serve the task. You can find this parameter in our generate client code.
@@ -498,5 +498,4 @@ RPC_CHANNEL_TCP = NET_HDR_DSN,dsn::tools::asio_network_provider, 65536
 ; channel = message_format, network_provider_name, buffer_block_size
 RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
-
 
