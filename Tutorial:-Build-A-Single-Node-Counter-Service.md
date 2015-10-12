@@ -44,7 +44,7 @@ service counter
 Use our tool ```dsn.cg.sh``` or ```dsn.cg.bat``` from the **installation** directory to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where ```dsn.cg``` is installed (done by default now).
 
 ```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh cpp counter counter.thrift  single
+~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift cpp counter single
 generate 'counter/CMakeLists.txt' successfully!
 generate 'counter/counter.app.example.h' successfully!
 generate 'counter/counter.client.h' successfully!
