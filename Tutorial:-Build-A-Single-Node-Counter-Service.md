@@ -91,6 +91,7 @@ Note for the above "cmake .." on Windows, you may encounter certain errors, and 
 ~/projects/rdsn/tutorial/counter/build$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
 ```
 
+Also note for the above "make -j" on Windows, you could build in Visual Studio 2013 instead. Remember to enter "Configuration Manager" to change "Platform" to x64 if necessary. 
 ### STEP 2. Implement application logic
 
 In order to plug-in the real application logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h. Note rDSN has some **[programming rules](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)** to ensure the built-in tools and frameworks can work.
