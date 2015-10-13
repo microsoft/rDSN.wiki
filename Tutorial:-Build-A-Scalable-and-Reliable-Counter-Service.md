@@ -29,7 +29,7 @@ write = false
 This is exactly the same compared to [step 1.2 for single-node development](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-12), except that we add the **replication** argument for the code generation tool.
 
 ```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift counter.rep replication
+~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift cpp counter.rep replication
 generate 'counter.rep/CMakeLists.txt' successfully!
 generate 'counter.rep/counter.app.example.h' successfully!
 generate 'counter.rep/counter.client.h' successfully!
