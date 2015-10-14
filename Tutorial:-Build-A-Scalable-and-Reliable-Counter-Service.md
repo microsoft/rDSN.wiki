@@ -103,3 +103,4 @@ call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
 00:00:35.776(35776) replica3.replication0.0000000003c93d48: 1.0 @ localhost:34803: mutation 14.40 ack_prepare_message
 ```
 
+!BUG!  Running the program for 2 more times will meet program abortion. A temporary solution is deleting replica1,2,3... file folders after each run.
