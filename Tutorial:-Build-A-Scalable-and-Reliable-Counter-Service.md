@@ -103,4 +103,12 @@ call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
 00:00:35.776(35776) replica3.replication0.0000000003c93d48: 1.0 @ localhost:34803: mutation 14.40 ack_prepare_message
 ```
 
-!BUG!  Running the program for 2 more times will meet program abortion. A temporary solution is deleting replica1,2,3... file folders after each run.
+### STEP 5. Use test/vtest to batch test the program
+
+It's natural that we sometimes want to test codes by running multiple programs simultaneously. We provide a simple script for occasions like that. In the "tutorial/counter.test/" folder we prepared an example. "test" is for simulator mode and "vtest" is for nativerun mode. They're basically the same thing with different config files.
+
+To use it, copy the .cmd and .ini files into the folder containing .exe file. Remember to set the iteration times and program name in the .cmd. And configure the .ini file if necessary. Then run the .cmd files.
+
+Normally you should see multiple programs bumping out running at the same time.
+
+  
