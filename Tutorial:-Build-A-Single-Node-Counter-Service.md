@@ -17,7 +17,7 @@ We will develop & operate a counter service here and go through many of rDSN's f
 * STEP 13. [Plug-in your own low level components (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-13-plug-in-your-own-low-level-components-optional)
 * STEP 14. [Connect the service with other languages (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-14-connect-the-service-with-other-languages-optional)
 * STEP 15. [Open service with multiple ports (optional)](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-15-open-service-with-multiple-ports-optional)
-
+* STEP 16. [Find more information about the config.ini (optional)](https://github.com/Microsoft/rDSN/wiki/Find-useful-information-of-config.ini)
 
 ### STEP 1. Write the service interface and run!
 
@@ -500,3 +500,6 @@ RPC_CHANNEL_TCP = NET_HDR_DSN,dsn::tools::asio_network_provider, 65536
 RPC_CHANNEL_TCP = NET_HDR_THRIFT,dsn::tools::asio_network_provider, 65536
 ```
 
+### STEP 16. Find more information about the config.ini (optional)
+
+Please click [here](https://github.com/Microsoft/rDSN/wiki/Find-useful-information-of-config.ini)
