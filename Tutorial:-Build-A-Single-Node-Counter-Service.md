@@ -191,8 +191,8 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we can change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). Or, we can simply use the following commands to start the client and server respectively in two separated processes. Note in this case ```[core]tool = nativerun``` must be set to ensure they can communicate with each other.
 
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app server
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app client
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app_list server
+~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app_list client
 ```
 
 ### STEP 4. Use Toollet - understand what is happening with logging
