@@ -2,7 +2,9 @@
 
 `rDSN.Monitor` is more than a dashboard. It's cross-layer profiling and diagnosis tool for developers to grasp the current state of system and improve distributed system performance. 
 
-The code is [here](https://github.com/rDSN-Projects/rDSN.Python/tree/master/src/apps/rDSN.monitor) if interested.
+`rDSN.Monitor` is written in `Python`.
+
+The code is [here](https://github.com/rDSN-Projects/rDSN.Python/tree/master/src/apps/rDSN.monitor).
 
 Sample screenshots:
 
@@ -18,7 +20,7 @@ First of all, you need to install `rDSN` and `Python2.7`.
 Then simply download and build `rDSN.Python`
 
 **what is `rDSN.Python`?**
-`rDSN.Monitor` relies on `rDSN.Python`, the latter one provides the interactions between `rDSN` and 
+`rDSN.Python` provides the interactions between `rDSN` and Python scripts.
 
 _for Linux Users_
 ```bash
@@ -36,6 +38,15 @@ build.cmd
 ```
 > Chances are that nmake reports “cannot find python27_d.lib”, make a replica of “python27.lib” and change name to “python27_d.lib” to work around it.
 
+**what did `build.cmd/build.sh` do?**
+
+* `cmake` and `make` to generate dynamic library `dsn.dev.python_helper`
+* use `virtualenv` to create a virtual and isolated python environment
+* in `virtualenv` install Python codes of `python_helper`
+* in `virtualenv` install Python packages used in `rDSN.Monitor` 
+
+The advantage of `virtualenv` is that it packs Python dependencies into one folder, and it won't pollute global environment.
+
 ## Configure on single node
 Add the following lines in the `config.ini` of your app:
 
@@ -52,4 +63,12 @@ dmodule_bridge_arguments = rDSN.monitor\rDSN.Monitor.py
 `arguments` is the port number http server will use.
 
 `dmodule_bridge_arguments` is the path of `rDSN.Monitor.py`.
+
+And don't forget to add `profiler` to toilets:
+
+```bash
+toollets = tracer, profiler
+```
 ## Configure on a cluster
+
+* Modify your config
