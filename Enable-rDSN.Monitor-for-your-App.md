@@ -1,6 +1,6 @@
 ## What is rDSN.Monitor?
 
-`rDSN.Monitor` is more than a dashboard. It's cross-layer profiling and diagnosis tool for developers to grasp the current state of system and improve distributed system performance. 
+`rDSN.Monitor` is more than a dashboard. It's cross-layer profiling and diagnosis tool for developers to grasp the current state of system and improve distributed system performance. It's a special app, when launched together with other apps, it will automatically loads profiling other's information. 
 
 `rDSN.Monitor` is written in `Python`.
 
@@ -48,7 +48,8 @@ build.cmd
 
 The advantage of `virtualenv` is that it packs Python dependencies into one folder so you needn't to install again on the remote machine, and it won't pollute global environment.
 
-## Configure on single node
+## Configure and run on single node
+### Modify config
 Add the following lines in the `config.ini` of your app:
 
 ```bash
@@ -70,28 +71,54 @@ And don't forget to add `profiler` to `toollets`:
 ```bash
 toollets = tracer, profiler
 ```
+
+### Run
+Then you could run your program with `rDSN.Monitor` enabled!
+
+Turn on `virtualenv` and run your program:
+
+_for Linux Users_
+```bash
+$ . venv/bin/activate
+[venv] ./dsn.replication.simple_kv config.ini
+```
+
+_for Windows Users_
+```bash
+$ venv\Scripts\activate
+[venv] .\dsn.replication.simple_kv.exe config.ini
+```
+
+Now you could use `rDSN.Monitor` through `localhost:8080`.
+
 ## Configure on a cluster
 
-* Modify your config file
+It's also simple to configure on a cluster!
+
+### Modify your config file
 
 Same as above.
 
-* Publish apps using `run.sh/run.cmd` in `rDSN`
+### Publish apps using `run.sh/run.cmd` in `rDSN`
 
-* Copy the following extra files to each app folder:
+As usual.
+
+### Copy the following extra files to each app folder:
 
   * `rDSN.monitor` from rDSN.Python/src/apps/
   * `venv`from rDSN.Python/
 
-* Modify `start.sh/start.cmd`:
+### Modify `start.sh/start.cmd`:
 
 _for Linux Users_
-Added:
+
+Add these lines to `start.sh`:
 ```bash
 . venv/bin/activate
 Export PATH=${PREFIX}/venv/bin:$PATH    
 ```
-${PREFIX} might be updated to another name later, anyway it’s the main folder's path
+These commands activate your python env.
+> ${PREFIX} might be updated to another name later, anyway it’s the main folder's path
 
 Change
 ```bash
@@ -101,9 +128,13 @@ to
 ```bash
 .\dsn.replication.simple_kv.exe config.ini -app_list meta@1;monitor
 ```
-
+> for linux, remote machines even don't need to install Python, `virtualenv` sets everything for it
+ 
 _for Windows Users_
 (to be continued)
 
 
-* Deploy and run
+### Deploy and run
+As usual. And for each remote machine, you could view `remote-address:8080` for info.
+
+
