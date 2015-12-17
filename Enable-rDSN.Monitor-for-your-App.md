@@ -1,8 +1,10 @@
 ## What is rDSN.Monitor?
 
-`rDSN.Monitor` is a profiling, visualization and  tool for rDSN. special app that can attach to other apps. It's more than a dashboard. See more at [here](https://github.com/rDSN-Projects/rDSN.Python/tree/master/src/apps/rDSN.monitor) if interested.
+`rDSN.Monitor` is more than a dashboard. It's cross-layer profiling and diagnosis tool for developers to grasp the current state of system and improve distributed system performance. 
 
-Features include but not limited to:
+The code is [here](https://github.com/rDSN-Projects/rDSN.Python/tree/master/src/apps/rDSN.monitor) if interested.
+
+Sample screenshots:
 
 
 ![Main Screen](https://raw.githubusercontent.com/mcfatealan/rDSN.Screenshots/master/main.png)
@@ -11,11 +13,11 @@ Features include but not limited to:
 
 ## Install
 
-* Download and build `rDSN.Python`
-
 First of all, you need to install `rDSN` and `Python2.7`.
 
+Then simply download and build `rDSN.Python`
 
+**what is `rDSN.Python`?**
 `rDSN.Monitor` relies on `rDSN.Python`, the latter one provides the interactions between `rDSN` and 
 
 _for Linux Users_
