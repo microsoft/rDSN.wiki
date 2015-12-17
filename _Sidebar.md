@@ -12,8 +12,8 @@ Content
  * [My Scheduler](https://github.com/Microsoft/rDSN/wiki/Tutorial:-How-to-Implement-A-Coorperative-Scheduler)
  * [Fault Injector](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Network-Fault-Injection)
  * [Docker Image](https://github.com/goksyli/rDSN/wiki/Building-rDSN-Docker-image)
+ * [rDSN.Monitor](https://github.com/Microsoft/rDSN/wiki/Enable-rDSN.Monitor-for-your-App)
 * [Built-in Support](https://github.com/Microsoft/rDSN/wiki/Available-Tools-Policies-and-Frameworks)
 * [Tool API] (https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions)
 * [Contribute](https://github.com/Microsoft/rDSN/wiki/Contribute)
-
 
