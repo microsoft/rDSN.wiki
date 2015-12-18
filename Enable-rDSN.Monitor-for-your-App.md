@@ -131,7 +131,32 @@ to
 > for linux, remote machines even don't need to install Python, `virtualenv` sets everything for it
  
 _for Windows Users_
-(to be continued)
+
+Add these lines to `start.cmd`:
+```bash
+CALL venv\bin\activate.bat 
+```
+These commands activate your python env.
+
+Change
+```bash
+.\dsn.replication.simple_kv.exe config.ini -app_list meta@1
+```
+to
+```bash
+.\dsn.replication.simple_kv.exe config.ini -app_list meta@1;monitor
+```
+
+Modify \venv\Lib\orig-prefix.txt to the python path on the remote machine.
+```bash
+C:\python27
+```
+to
+```bash
+D:\python27
+```
+
+> for windows now, remote machines need to install Python, that's because `--relocatable` on `virtualenv` is still an experimental function.
 
 
 ### Deploy and run
