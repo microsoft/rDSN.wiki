@@ -69,7 +69,7 @@ dmodule_bridge_arguments = rDSN.monitor\rDSN.Monitor.py
 And don't forget to add `profiler` to `toollets`:
 
 ```bash
-toollets = tracer, profiler
+toollets = ..., profiler
 ```
 
 ### Run
@@ -147,7 +147,7 @@ to
 .\dsn.replication.simple_kv.exe config.ini -app_list meta@1;monitor
 ```
 
-Modify \venv\Lib\orig-prefix.txt to the python path on the remote machine.
+Modify \venv\Lib\orig-prefix.txt to the python path on the remote machine. For example,
 ```bash
 C:\python27
 ```
