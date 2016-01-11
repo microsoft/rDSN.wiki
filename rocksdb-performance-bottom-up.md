@@ -8,7 +8,7 @@
       Zhenyu: understand why 2000+ instructions for each EMPTY task  
 
     1.	Inter-thread => what is the cost of task-queue  
-      Tianyi: 2 threads, 204k/s  
+      Tianyi: 2 threads, 0.2 million/s  
       Zhenyu: is it reasonable overhead? What is the raw performance of the synchronization primitives used in task queues?   
   1.	Network providers => see whether we can achieve the raw device performance   
     1.	Local machine  
