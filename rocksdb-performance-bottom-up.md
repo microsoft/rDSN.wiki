@@ -5,7 +5,7 @@
     1.	Intra-thread => how many cycles for each local EMPTY task  
 
       Tianyi: 1 thread, 3.1 million/s  
-      Zhenyu: understand why 2000+ instructions for each EMPTY task  
+      Zhenyu: understand why 700+ instructions for each EMPTY task  
 
     1.	Inter-thread => what is the cost of task-queue  
       Tianyi: 2 threads, 0.2 million/s  
