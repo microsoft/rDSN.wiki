@@ -15,7 +15,7 @@ Content
  * [Docker Image](https://github.com/goksyli/rDSN/wiki/Building-rDSN-Docker-image)
  * [Linux](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version))
  * [Windows]
-* Operating
+* Operation
  * [rDSN.Monitor](https://github.com/Microsoft/rDSN/wiki/Enable-rDSN.Monitor-for-your-App)
 * Performance
  * [case-rocksdb](https://github.com/Microsoft/rDSN/wiki/rocksdb-performance-bottom-up)
