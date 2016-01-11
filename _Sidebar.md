@@ -11,9 +11,14 @@ Content
  * [My Network](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Plugin-A-New-Network-Implementation)
  * [My Scheduler](https://github.com/Microsoft/rDSN/wiki/Tutorial:-How-to-Implement-A-Coorperative-Scheduler)
  * [Fault Injector](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Network-Fault-Injection)
+* Deployments
  * [Docker Image](https://github.com/goksyli/rDSN/wiki/Building-rDSN-Docker-image)
+ * [Linux](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version))
+ * [Windows]
+* Operating
  * [rDSN.Monitor](https://github.com/Microsoft/rDSN/wiki/Enable-rDSN.Monitor-for-your-App)
- * [Deployment of rDSN](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version))
+* Performance
+ * [case-rocksdb](https://github.com/Microsoft/rDSN/wiki/rocksdb-performance-bottom-up)
 * [Built-in Support](https://github.com/Microsoft/rDSN/wiki/Available-Tools-Policies-and-Frameworks)
 * [Tool API] (https://github.com/Microsoft/rDSN/wiki/Tool-API:-Component-Providers,-Join-Points,-and-State-Extensions)
 * [Contribute](https://github.com/Microsoft/rDSN/wiki/Contribute)
