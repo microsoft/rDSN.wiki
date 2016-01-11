@@ -1,7 +1,7 @@
 #Dismember an ox as Skillfully as a Butcher – understand the performance of our system step-by-step
  
 1.	Performance of our basic components  
-  1.	Local procedure calls (LPC via tasking::enqueuer)  
+  1.	Local procedure calls (LPC via tasking::enqueue)  
     1.	Intra-thread => how many cycles for each local EMPTY task  
 
       Tianyi: 1 thread, 3.1 million/s  
