@@ -16,8 +16,9 @@
   1.	Rpc frameworks with simulated network provider => what is the CPU cost of rpc stack in rDSN  
   1.	Rpc framework with native/fast network provider => end-to-end rpc performance  
     1.	Local machine  
-    Tianyi: 280k/s  
-    Zhenyu: What is the setting? Seems too good compared to 1.1.2  
+      Tianyi: 280k/s  
+      Zhenyu: What is the setting? Seems too good compared to 1.1.2  
+      Tianyi: 1.1.2 is a blocking tic-tock alternatively en-queuing benchmark.
     1.	Remote machine  
   1.	Aio performance => see whether we can achieve the raw device performance  
     1.	Read/write performance on disk  
