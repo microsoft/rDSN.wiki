@@ -170,7 +170,7 @@ count = 1
 run = true
 ```
 
-You may also notice that we also register **tools* etc. in the above **main** function. Similarly, the configuration file specifies what tools should be started for a given run. 
+You may also notice that we also register **tools** etc. in the above **main** function. Similarly, the configuration file specifies what tools should be started for a given run. 
 
 ```bash
 [core]
