@@ -1,4 +1,4 @@
-rDSN 1.0 has been built on the following platforms, and here are the quick summaries.
+rDSN has been built on the following platforms, and here are the quick summaries.
 
 ###### Ubuntu 14.04 LTS x86_64 with gcc 4.8.2
 ```
