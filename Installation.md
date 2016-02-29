@@ -27,7 +27,9 @@ c:\Projects\rDSN> run.cmd test build .\builddbg
 ```
 
 install rDSN-SDK
+```
 c:\Projects\rDSN> run.cmd build Debug .\buildsln
+```
 
 ***
 
