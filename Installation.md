@@ -23,8 +23,11 @@ install [php](http://windows.php.net/download#php-5.6)
 ```
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> run.cmd build Debug .\builddbg
-c:\Projects\rDSN> run.cmd test
+c:\Projects\rDSN> run.cmd test build .\builddbg
 ```
+
+install rDSN-SDK
+c:\Projects\rDSN> run.cmd build Debug .\buildsln
 
 ***
 
