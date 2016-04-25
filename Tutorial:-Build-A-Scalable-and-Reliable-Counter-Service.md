@@ -13,7 +13,7 @@ Methods for a service usually contain both read-only and write methods. Replicat
 ```bash
 ; annotation format
 ;[type.name[[.subname]...]]
-;key = vlaue
+;key = value
 
 [service.counter]
 stateful = true ; counter is a stateful service
