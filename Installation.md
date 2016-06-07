@@ -18,8 +18,6 @@ install [Visual Studio 2015](https://www.visualstudio.com/en-us/products/visual-
 
 install [GitHub Windows](https://windows.github.com/)
 
-install [php](http://windows.php.net/download#php-5.6)
-
 ```
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> run.cmd build Debug .\builddbg install
