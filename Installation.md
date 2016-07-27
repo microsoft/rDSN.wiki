@@ -9,6 +9,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~$ sudo apt-get install libboost-all-dev
 ~$ sudo apt-get install libaio-dev
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
+~/projects/rdsn$ ./run.sh start_zk
 ~/projects/rdsn$ ./run.sh build
 ~/projects/rdsn$ ./run.sh test
 ```
