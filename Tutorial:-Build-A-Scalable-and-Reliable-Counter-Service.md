@@ -40,7 +40,7 @@ This is the extra step we need for replication, mostly about writing helper func
 
 Implementation for our counter service example is [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication).
 
-### STEP 4. Register the implementation, compile and run
+### STEP 2. Register the implementation, compile and run
 
 We register the new service implementation to rDSN in main (done by code generation), and compile should be ok (do not forget to include the header file for ```counter_service_impl```).
 
