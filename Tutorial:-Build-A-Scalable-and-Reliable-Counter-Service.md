@@ -2,83 +2,54 @@ We will continue using the [counter](https://github.com/Microsoft/rDSN/wiki/Tuto
 
 Many people asked about what kinds of replication protocol we're using. Currently, our protocol largely follows [PacificA](http://research.microsoft.com/apps/pubs/default.aspx?id=66814). 
 
-### STEP 1. Code generation
+### STEP 1. continue the counter example, implement the virtual methods required by our replication layer
 
-Code generation is very similar to what we do for the single-node service development before, except for the following two minor additions.
+This is the extra step we need for replication, mostly about writing helper functions for replication so that it can work smoothly and efficiently for the given application.
 
-##### STEP 1.1 Annotate the interface, tell rDSN which methods need to be replicated.
+```C++
+        # include <dsn/cpp/replicated_service_app.h>
 
-Methods for a service usually contain both read-only and write methods. Replication is necessary for only those write methods. Developers therefore use a separated annotation file (in order to support both Thrift and Google Protoc, as well as further ones) to mark them. Following is the example as in [here](https://github.com/Microsoft/rDSN/blob/master/tutorial/counter.thrift.annotations).
+        class counter_service_impl :
+            public counter_service,
+            public replicated_service_app_type_1
+        {
+        public:
+            virtual ::dsn::error_code start(int argc, char** argv) override;
 
-```bash
-; annotation format
-;[type.name[[.subname]...]]
-;key = value
+            virtual ::dsn::error_code stop(bool cleanup = false) override;
 
-[service.counter]
-stateful = true ; counter is a stateful service
+            virtual ::dsn::error_code sync_checkpoint(int64_t last_commit) override;
 
-[function.counter.add]
-write = true  ; counter.add is a write function
+            virtual int64_t get_last_checkpoint_decree() override { return last_durable_decree(); }
 
-[function.counter.read]
-write = false
+            virtual ::dsn::error_code get_checkpoint(
+                int64_t learn_start,
+                int64_t local_commit,
+                void*   learn_request,
+                int     learn_request_size,
+                app_learn_state& state
+            ) override;
+
+            virtual ::dsn::error_code apply_checkpoint(
+                dsn_chkpt_apply_mode mode,
+                int64_t local_commit,
+                const dsn_app_learn_state& state
+            ) override;
+        ...
 ```
-##### STEP 1.2 Generate the code with both the IDL definition file and the annotation file as inputs.
 
-This is exactly the same compared to [step 1.2 for single-node development](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-12), except that we add the **replication** argument for the code generation tool.
-
-```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift cpp counter.rep replication
-generate 'counter.rep/CMakeLists.txt' successfully!
-generate 'counter.rep/counter.app.example.h' successfully!
-generate 'counter.rep/counter.client.h' successfully!
-generate 'counter.rep/counter.code.definition.h' successfully!
-generate 'counter.rep/config.ini' successfully!
-generate 'counter.rep/counter.main.cpp' successfully!
-generate 'counter.rep/counter.server.h' successfully!
-generate 'counter.rep/counter.types.h' successfully!
-...
-```
-### STEP 2. Implement application logic
-
-This remains exactly the [same](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service#step-2-implement-application-logic).
-
-### STEP 3. Implement application specific replication logic
-
-This is the extra step we need for replication, mostly about writing helper functions for replication so that it can work smoothly and efficiently for the given application. Description about the helper functions can be found [here](https://github.com/Microsoft/rDSN/blob/master/include/dsn/dist/replication/replication_app_base.h#L50), and the implementation for our counter service example is [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication).
+Implementation for our counter service example is [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication).
 
 ### STEP 4. Register the implementation, compile and run
 
-We register the new service implementation to rDSN in main (done by code generation), and compile should be ok.
+We register the new service implementation to rDSN in main (done by code generation), and compile should be ok (do not forget to include the header file for ```counter_service_impl```).
 
 ```C++
 // register replication application provider
-dsn::replication::register_replica_provider<::dsn::example::counter_service_impl>("counter");
+dsn::register_app_with_type_1_replication_support< ::dsn::example::counter_service_impl>("counter");
 ```
 
-Note on windows, we still need to specify where are the boost header files and libraries, etc. 
-
-```bash
-c:\Projects\rDSN\tutorial\counter.rep\build>cmake .. -G "Visual Studio 12 2013" -DBOOST_INCLUDEDIR=c:\local\boost_1_57_0 -DBOOST_LIBRARYDIR=c:\local\boost_1_57_0\lib32-msvc-12.0 
-```
-
-Before running the system, we need to configure the meta server and the replica servers.
-
-```bash
-[apps.client]
-name = client
-type = client
-arguments = counter.instance0
-run = true
-count = 2 
-
-[replication.app]
-app_name = counter.instance0 
-app_type = counter 
-partition_count = 1
-max_replica_count = 3
-```
+Before running the system, we need to configure the meta server and the replica servers. See ```config.ini``` [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication).
 
 Then go to the directory where 'counter.exe' is generated and run; make sure 'config.ini' is also copied there. 
 
@@ -102,13 +73,4 @@ call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
 00:00:35.776(35776) replica3.replication0.0000000003c93d48: 1.0 @ localhost:34803: mutation 14.40 on_append_log_completed, err = 0
 00:00:35.776(35776) replica3.replication0.0000000003c93d48: 1.0 @ localhost:34803: mutation 14.40 ack_prepare_message
 ```
-
-### STEP 5. Use test/vtest to batch test the program
-
-It's natural that we sometimes want to test codes by running multiple programs simultaneously. We provide a simple script for occasions like that. In the "tutorial/counter.test/" folder we prepared an example. "test" is for simulator mode and "vtest" is for nativerun mode. They're basically the same thing with different config files.
-
-To use it, copy the .cmd and .ini files into the folder containing .exe file. Remember to set the iteration times and program name in the .cmd. And configure the .ini file if necessary. Then run the .cmd files.
-
-Normally you should see multiple programs bumping out running at the same time.
-
   
