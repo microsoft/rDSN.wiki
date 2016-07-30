@@ -1,4 +1,4 @@
-We will continue using the [counter](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service) example and turn it from a single node service to a partitioned and replicated service for scalability and reliability. A more serious case is [RocksDB](https://github.com/imzhenyu/rocksdb.replicated).
+We will continue using the [counter](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service) example and turn it from a single node service to a partitioned and replicated service for scalability and reliability. A more serious case is [RocksDB](https://github.com/imzhenyu/rocksdb).
 
 Many people asked about what kinds of replication protocol we're using. Currently, our protocol largely follows [PacificA](http://research.microsoft.com/apps/pubs/default.aspx?id=66814). 
 
