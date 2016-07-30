@@ -49,7 +49,12 @@ We register the new service implementation to rDSN in main (done by code generat
 dsn::register_app_with_type_1_replication_support< ::dsn::example::counter_service_impl>("counter");
 ```
 
-Before running the system, we need to configure the meta server and the replica servers. See ```config.ini``` [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication).
+Before running the system, we need to configure the meta server and the replica servers. See ```config.ini``` [here](https://github.com/Microsoft/rDSN/tree/master/tutorial/counter.replication). Note we also specify what service interfaces need to be replicated in configuration file.
+
+```
+[task.RPC_COUNTER_COUNTER_READ]
+rpc_request_is_write_operation = true
+```
 
 Then go to the directory where 'counter.exe' is generated and run; make sure 'config.ini' is also copied there. 
 
