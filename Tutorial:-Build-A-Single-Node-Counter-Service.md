@@ -71,12 +71,9 @@ An introduction about these files.
 Build and run
 
 ```bash
-~/projects/rdsn/tutorial/counter$ mkdir build
-~/projects/rdsn/tutorial/counter$ cd build
-~/projects/rdsn/tutorial/counter/build$ cmake ..
-~/projects/rdsn/tutorial/counter/build$ make -j
-~/projects/rdsn/tutorial/counter/build$ cd bin/counter
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
+~/projects/rdsn/tutorial/counter$ dsn.run.sh build
+~/projects/rdsn/tutorial/counter$ cd builder/bin/counter
+~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
 unknown: simulation.random seed for this round is -970799620
 ... exec RPC_COUNTER_COUNTER_READ ... (not implemented)
 call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
@@ -85,13 +82,6 @@ call RPC_COUNTER_COUNTER_ADD end, return ERR_SUCCESS
 ...
 ```
 
-Note for the above "cmake .." on Windows, you may encounter certain errors, and you may use the command similar to the following instead.
-
-```bash
-~/projects/rdsn/tutorial/counter/build$ cmake .. -DCMAKE_INSTALL_PREFIX=c:\rdsn -DBOOST_INCLUDEDIR="c:\boost_1_57_0" -DBOOST_LIBRARYDIR="c:\boost_1_57_0\lib64-msvc-12.0" -G "NMake Makefiles"
-```
-
-Also note for the above "make -j" on Windows, you could build in Visual Studio 2013 instead. Remember to enter "Configuration Manager" to change "Platform" to x64 if necessary. If you meet with problems like "value xx doesn't match value xx xx.obj", you must be confused with "Release" and "Debug". 
 ### STEP 2. Implement application logic
 
 In order to plug-in the real application logic, we need to write a new service class inheriting **counter_service** generated in counter.server.h. Note rDSN has some **[programming rules](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)** to ensure the built-in tools and frameworks can work.
@@ -125,7 +115,7 @@ To integrate the new class into the real execution, we need to change the member
 ```
 After re-compiling and executing the program, we get:
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
+~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
 unknown: simulation.random seed for this round is -1139212112
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
@@ -180,7 +170,7 @@ tool = nativerun
 We may try **nativerun** in this case. Then re-run the application (no need to re-compile).
 
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini
+~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_ADD end, return 2, err = ERR_SUCCESS
@@ -191,8 +181,8 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we can change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). Or, we can simply use the following commands to start the client and server respectively in two separated processes. Note in this case ```[core]tool = nativerun``` must be set to ensure they can communicate with each other.
 
 ```bash
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app_list server
-~/projects/rdsn/tutorial/counter/build/bin/counter$ ./counter config.ini -app_list client
+~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini -app_list server
+~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini -app_list client
 ```
 
 ### STEP 4. Use Toollet - understand what is happening with logging
@@ -469,7 +459,7 @@ For this example, you may define a macro called **DSN_NOT_USE_DEFAULT_SERIALIZAT
 ~/projects/rdsn/tutorial$ thrift --gen cpp counter.thrift
 ~/projects/rdsn/tutorial$ cp gen-cpp/counter_types.* counter/
 ~/projects/rdsn/tutorial$ cd counter/build
-~/projects/rdsn/tutorial/counter/build$ make
+~/projects/rdsn/tutorial/counter/builder$ make
 ```
 
 ```bash
