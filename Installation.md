@@ -9,9 +9,10 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~$ sudo apt-get install libboost-all-dev
 ~$ sudo apt-get install libaio-dev
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
-~/projects/rdsn$ ./run.sh start_zk
 ~/projects/rdsn$ ./run.sh build --build_plugins
+~/projects/rdsn$ ./run.sh start_zk
 ~/projects/rdsn$ ./run.sh test
+~/projects/rdsn$ ./run.sh install
 ```
 
 ###### Windows 8.1/Server 2012 R2/10 with Visual Studio 2015.
@@ -22,8 +23,8 @@ install [GitHub Windows](https://windows.github.com/)
 ```
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> run.cmd build Debug .\builddbg build_plugins
-c:\Projects\rDSN> run.cmd install Debug .\builddbg
 c:\Projects\rDSN> run.cmd test Debug .\builddbg
+c:\Projects\rDSN> run.cmd install Debug .\builddbg
 ```
 
 ***
