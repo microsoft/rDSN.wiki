@@ -25,6 +25,11 @@ $ ./run.sh install
 c:\Work\rDSN> dsn.run.cmd onecluster
 ```
 
+On Linux
+```
+$ dsn.run.sh one cluster
+```
+
 Now you can open your web browser and visit [here](http://localhost:8088). If the web site is not accessible, it is highly because the python support is not installed appropriately (e.g., ```python``` command not available yet or certain modules are not installed). Checkout [web studio](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio) for instructions and start the web portal manually.
 
 ### Setup meta server address in web studio, and check cluster information
@@ -63,7 +68,9 @@ Click the deploy button at the same store [page](http://localhost:8088/store.htm
 
 Click ```Deploy```, and you can see the service running by checking the [service view](http://localhost:8088/service_meta.html) and the [machine view](http://localhost:8088/machine.html).
 
-You may try the other deployment options for more scenarios such as client workload test, deployed as a stateful service, etc. 
+You may try the other deployment options for more scenarios such as client workload test, deployed as a stateful service, etc. Following is a sample screen shot with performance monitoring for a stateful service.
+
+![stateful](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/stateful.jpg)
 
 ### How it works
 
@@ -74,7 +81,6 @@ For local cluster deployment of the cluster management software, you can try the
 For services deployed as stateful replicated service, we are using [```dsn.dist.service.meta_server```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/meta_server) and [```dsn.dist.service.stateful.type1```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/replica_server) frameworks. 
 
 All deployment configurations are defined [here](https://github.com/Microsoft/rDSN/blob/master/src/tools/webstudio/app_package/static/js/rdsn.envs.js), which can be enhanced with more configurations in the future.
-
 
 
 
