@@ -11,6 +11,14 @@ c:\Work\rDSN> ./run.cmd build Debug .\buildsln build_plugins
 c:\Work\rDSN> ./run.cmd install Debug .\buildsln
 ```
 
+On Linux
+```
+$ git clone git@github.com:Microsoft/rDSN.git
+$ cd rDSN
+$ ./run.sh build --build_plugins
+$ ./run.sh install
+```
+
 ### Start the meta server, the daemons, and the web portal to mimic a cluster on the local machine
 
 ```
