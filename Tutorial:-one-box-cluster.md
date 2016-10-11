@@ -51,11 +51,21 @@ Don't forget to find a nice icon for your project:) You can skip Step 2 and 3 fo
 
 Click the deploy button at the same store [page](http://localhost:8088/store.html), and fill the deployment form as follows.
 
-![register](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/register.jpg)
+![deploy](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/deploy.jpg)
 
 Click ```Deploy```, and you can see the service running by checking the [service view](http://localhost:8088/service_meta.html) and the [machine view](http://localhost:8088/machine.html).
 
-### Deploy client workload for testing your first service
+You may try the other deployment options for more scenarios such as client workload test, deployed as a stateful service, etc. 
+
+### How it works
+
+The cluster management is done by [```dsn.dist.service.stateless```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/app_daemon) and [```dsn.dist.service.meta_server```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/meta_server) frameworks. 
+
+For local cluster deployment of the cluster management software, you can try the ```dsn.run.cmd deploy|start|stop|cleanup``` commands, etc. 
+
+For services deployed as stateful replicated service, we are using [```dsn.dist.service.meta_server```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/meta_server) and [```dsn.dist.service.stateful.type1```](https://github.com/imzhenyu/rDSN.dist.service/tree/master/src/replica_server) frameworks. 
+
+All deployment configurations are defined [here](https://github.com/Microsoft/rDSN/blob/master/src/tools/webstudio/app_package/static/js/rdsn.envs.js), which can be enhanced with more configurations in the future.
 
 
 
