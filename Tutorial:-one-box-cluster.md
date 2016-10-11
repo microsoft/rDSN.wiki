@@ -17,7 +17,7 @@ c:\Work\rDSN> ./run.cmd install Debug .\buildsln
 c:\Work\rDSN> dsn.run.cmd onecluster
 ```
 
-Now you can open your web browser and visit [here](http://localhost:8088). If the web site is not accessible, it is highly because the python support is not installed appropriately (e.g., ```python``` command not available yet or certain modules are not installed). Checkout [web stuio](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio) for instructions and start the web portal manually.
+Now you can open your web browser and visit [here](http://localhost:8088). If the web site is not accessible, it is highly because the python support is not installed appropriately (e.g., ```python``` command not available yet or certain modules are not installed). Checkout [web studio](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio) for instructions and start the web portal manually.
 
 ### Setup meta server address in web studio, and check cluster information
 
