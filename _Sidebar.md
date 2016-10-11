@@ -1,5 +1,5 @@
 Content
-* [Home](https://github.com/Microsoft/rDSN/wiki)
+* [Home](https://github.com/Microsoft/rDSN)
 * [Installation](https://github.com/Microsoft/rDSN/wiki/Installation)
 * [Rules and FAQ](https://github.com/Microsoft/rDSN/wiki/Programming-Rules-and-FAQ)
 * Tutorials
