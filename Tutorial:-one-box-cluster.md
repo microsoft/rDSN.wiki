@@ -22,10 +22,10 @@ Now you can open your web browser and visit [here](http://localhost:8088). If th
 ### Setup meta server address in web studio, and check cluster information
 
 Click [here](http://localhost:8088/setting.html) and set meta server address to ```localhost:24601```.
-![meta-setting](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio/app_package/static/img/meta-setting.jpg)
+![meta-setting](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/meta-setting.jpg)
 
 Click [here](http://localhost:8088/machine.html) and you should see all the ```machines``` in your demo cluster.
-![cluster](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio/app_package/static/img/cluster.jpg)
+![cluster](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/cluster.jpg)
 
 ### Package your target service, and register it to web portal
 
@@ -42,7 +42,7 @@ c:\work\rDSN> copy .\src\plugins\apps.skv\config.deploy.ini .\simple_kv\
 
 - register it into our web portal [here](http://localhost:8088/store.html)
 
-![register](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio/app_package/static/img/register.jpg)
+![register](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/register.jpg)
 
 Don't forget to find a nice icon for your project:) You can skip Step 2 and 3 for now in the registration wizard by simply clicking ```Next```, then everything is done.
 
@@ -51,7 +51,7 @@ Don't forget to find a nice icon for your project:) You can skip Step 2 and 3 fo
 
 Click the deploy button at the same store [page](http://localhost:8088/store.html), and fill the deployment form as follows.
 
-![register](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio/app_package/static/img/register.jpg)
+![register](https://raw.githubusercontent.com/Microsoft/rDSN/master/src/tools/webstudio/app_package/static/img/register.jpg)
 
 Click ```Deploy```, and you can see the service running by checking the [service view](http://localhost:8088/service_meta.html) and the [machine view](http://localhost:8088/machine.html).
 
