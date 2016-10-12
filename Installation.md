@@ -29,4 +29,4 @@ c:\Projects\rDSN> run.cmd install Debug .\builddbg
 
 ***
 
-If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service) to develop your first service with rDSN.
+If everything is as expected, congratulations, and you are ready to try our [tutorial](https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service) to develop your first service with rDSN, as well as [cluster demo](https://github.com/Microsoft/rDSN/wiki/Tutorial:-one-box-cluster) to experience how rDSN will help your service registration, deployment, and operation.
