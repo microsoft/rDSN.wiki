@@ -27,7 +27,7 @@ c:\Work\rDSN> dsn.run.cmd onecluster
 
 On Linux
 ```
-$ dsn.run.sh one cluster
+$ dsn.run.sh onecluster
 ```
 
 Now you can open your web browser and visit [here](http://localhost:8088). If the web site is not accessible, it is highly because the python support is not installed appropriately (e.g., ```python``` command not available yet or certain modules are not installed). Checkout [web studio](https://github.com/Microsoft/rDSN/tree/master/src/tools/webstudio) for instructions and start the web portal manually.
