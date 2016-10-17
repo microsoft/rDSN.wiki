@@ -44,7 +44,7 @@ service counter
 Use our tool ```dsn.cg.sh``` or ```dsn.cg.bat``` from the **installation** directory to generate code from the above file. Note we need to have the [enhanced Apache Thrift](https://github.com/imzhenyu/thrift/tree/master/pre-built) or [Google Protoc](https://github.com/imzhenyu/protobuf/tree/master/pre-built) tool in the sub-directory %os-name%(e.g., [Linux](https://github.com/Microsoft/rDSN/tree/master/bin/Linux)) of where ```dsn.cg``` is installed (done by default now).
 
 ```bash
-~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift cpp counter binary single
+~/projects/rdsn/tutorial$ dsn.cg.sh counter.thrift cpp counter binary 
 generate 'counter/CMakeLists.txt' successfully!
 generate 'counter/counter.app.example.h' successfully!
 generate 'counter/counter.client.h' successfully!
@@ -72,9 +72,8 @@ Build and run
 
 ```bash
 ~/projects/rdsn/tutorial/counter$ dsn.run.sh build
-~/projects/rdsn/tutorial/counter$ cd builder/bin/counter
-~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
-unknown: simulation.random seed for this round is -970799620
+~/projects/rdsn/tutorial/counter$ cd builder/lib
+~/projects/rdsn/tutorial/counter/builder/lib$ dsn.svchost config.ini
 ... exec RPC_COUNTER_COUNTER_READ ... (not implemented)
 call RPC_COUNTER_COUNTER_READ end, return ERR_SUCCESS
 ... exec RPC_COUNTER_COUNTER_ADD ... (not implemented)
@@ -115,8 +114,7 @@ To integrate the new class into the real execution, we need to change the member
 ```
 After re-compiling and executing the program, we get:
 ```bash
-~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
-unknown: simulation.random seed for this round is -1139212112
+~/projects/rdsn/tutorial/counter/builder/bin/lib$ dsn.svchost config.ini
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_ADD end, return 2, err = ERR_SUCCESS
@@ -134,11 +132,7 @@ int main(int argc, char** argv)
 {
   // register all possible service apps
   dsn::service::system::register_service<::dsn::example::counter_server_app>("counter_server");
-  dsn::service::system::register_service<::dsn::example::counter_client_app>("counter_client");
-  
-  // register all possible tools and toollets
-  dsn::tools::register_tool<dsn::tools::nativerun>("nativerun");
-  dsn::tools::register_tool<dsn::tools::simulator>("simulator");
+  dsn::service::system::register_service<::dsn::example::counter_client_app>("counter_client");  
   ...
 ```
 
@@ -170,7 +164,7 @@ tool = nativerun
 We may try **nativerun** in this case. Then re-run the application (no need to re-compile).
 
 ```bash
-~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini
+~/projects/rdsn/tutorial/counter/builder/lib$ dsn.svchost config.ini
 call RPC_COUNTER_COUNTER_ADD end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_READ end, return 1, err = ERR_SUCCESS
 call RPC_COUNTER_COUNTER_ADD end, return 2, err = ERR_SUCCESS
@@ -181,8 +175,8 @@ call RPC_COUNTER_COUNTER_READ end, return 2, err = ERR_SUCCESS
 You won't see differences except that the output becomes much slower. This is because with the native run tool, we are emitting client requests every 1 physical second, while with the simulator tool, 1 second is much faster. Next, we can change the configuration in config.ini so the client and the server are deployed as two different processes (possibly on two remote machines then). Or, we can simply use the following commands to start the client and server respectively in two separated processes. Note in this case ```[core]tool = nativerun``` must be set to ensure they can communicate with each other.
 
 ```bash
-~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini -app_list server
-~/projects/rdsn/tutorial/counter/builder/bin/counter$ ./counter config.ini -app_list client
+~/projects/rdsn/tutorial/counter/builder/lib$ dsn.svchost config.ini -app_list server
+~/projects/rdsn/tutorial/counter/builder/lib$ dsn.svchost config.ini -app_list client
 ```
 
 ### STEP 4. Use Toollet - understand what is happening with logging
@@ -422,13 +416,6 @@ You probably already notice that there is a configuration above like "[core] log
  14     dsn::service::system::register_service<::dsn::example::counter_server_app>("counter_server");
  15     dsn::service::system::register_service<::dsn::example::counter_client_app>("counter_client");
  16
- 17     // register all possible tools and toollets
- 18     dsn::tools::register_tool<dsn::tools::nativerun>("nativerun");
- 19     dsn::tools::register_tool<dsn::tools::simulator>("simulator");
- 20     dsn::tools::register_toollet<dsn::tools::tracer>("tracer");
- 21     dsn::tools::register_toollet<dsn::tools::profiler>("profiler");
- 22     dsn::tools::register_toollet<dsn::tools::fault_injector>("fault_injector");
- 23
  24     // register customized components
  25     dsn::tools::register_component_provider<new_logger>("new_logger");
  26
