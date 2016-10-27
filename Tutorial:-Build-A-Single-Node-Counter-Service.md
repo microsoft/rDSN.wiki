@@ -158,7 +158,7 @@ You may also notice that we also register **tools** etc. in the above **main** f
 
 ```bash
 [core]
-;tool = simulator
+;tool = emulator
 tool = nativerun
 ```
 We may try **nativerun** in this case. Then re-run the application (no need to re-compile).
@@ -181,12 +181,12 @@ You won't see differences except that the output becomes much slower. This is be
 
 ### STEP 4. Use Toollet - understand what is happening with logging
 
-Logging is still the most widely adopted mechanism to understand what happens in the system. Instead of manually and intensively writing **printf** in the code, rDSN provides the **tracer** tool with automatic logging. To load the tracer tool, we need to add **tracer** to the **toollets** list under **[core]** section. A toollet is similar to a **tool** like **simulator** and **nativerun**, except that it can co-exist with the other toollets and tools, while **tools** conflict with each other. 
+Logging is still the most widely adopted mechanism to understand what happens in the system. Instead of manually and intensively writing **printf** in the code, rDSN provides the **tracer** tool with automatic logging. To load the tracer tool, we need to add **tracer** to the **toollets** list under **[core]** section. A toollet is similar to a **tool** like **emulator** and **nativerun**, except that it can co-exist with the other toollets and tools, while **tools** conflict with each other. 
 
 ```bash
 [core]
 
-tool = simulator
+tool = emulator
 ;tool = nativerun
 toollets = tracer
 ;toollets = tracer, profiler, fault_injector
@@ -237,9 +237,9 @@ Implementing the application logic usually requires many rounds of try-and-error
 
 ```bash
 [core]
-tool = simulator
+tool = emulator
 
-[tools.simulator]
+[tools.emulator]
 random_seed = 2756568580
 ```
 
@@ -340,12 +340,12 @@ count = 2
 run = true
 
 [core]
-tool = simulator
+tool = emulator
 toollets = tracer, fault_injector
 
 ; logging_factory_name = dsn::tools::screen_logger
 
-[tools.simulator]
+[tools.emulator]
 random_seed = 0
 ```
 
@@ -364,7 +364,7 @@ rDSN provides the profiler toollet to understand the performance of the system: 
 ```bash
 [core]
 
-;tool = simulator
+;tool = emulator
 tool = nativerun
 toollets = profiler
 ;toollets = tracer, profiler, fault_injector
