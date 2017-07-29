@@ -5,8 +5,8 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~$ sudo apt-get install build-essential
 ~$ sudo apt-get install git
 ~$ sudo apt-get install cmake
-~$ sudo apt-get install php-cli          # For Ubuntu 16.04 LTS
-~$ sudo apt-get install php5-cli         # For Ubuntu 14.04 LTS
+~$ sudo apt-get install php-cli   # For Ubuntu 16.04 LTS
+~$ sudo apt-get install php5-cli  # For Ubuntu 14.04 LTS
 ~$ sudo apt-get install libboost-all-dev
 ~$ sudo apt-get install libaio-dev
 ~/projects$ git clone https://github.com/Microsoft/rdsn.git
