@@ -12,6 +12,7 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~/projects/rdsn$ ./run.sh build --build_plugins
 ~/projects/rdsn$ ./run.sh start_zk
 ~/projects/rdsn$ ./run.sh test
+~/projects/rdsn$ ./run.sh stop_zk
 ~/projects/rdsn$ ./run.sh install
 ```
 
@@ -20,12 +21,14 @@ install [Visual Studio 2017](https://www.visualstudio.com/vs/community), or [Vis
 
 install [GitHub Windows](https://windows.github.com/)
 
-open 'x64 Native Tools Command Prompt' for Visual Studio
+open "x64 Native Tools Command Prompt" for Visual Studio
 
 ```
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
 c:\Projects\rDSN> run.cmd build Debug .\builddbg build_plugins
+c:\Projects\rDSN> run.cmd start_zk
 c:\Projects\rDSN> run.cmd test Debug .\builddbg
+c:\Projects\rDSN> run.cmd stop_zk
 c:\Projects\rDSN> run.cmd install Debug .\builddbg
 ```
 
