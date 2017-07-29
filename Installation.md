@@ -15,8 +15,8 @@ rDSN has been built on the following platforms, and here are the quick summaries
 ~/projects/rdsn$ ./run.sh install
 ```
 
-###### Windows 8.1/Server 2012 R2/10 with Visual Studio 2015.
-install [Visual Studio 2015](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)
+###### Windows 8.1/Server 2012 R2/10 with Visual Studio 2015 and 2017.
+install [Visual Studio 2017](https://www.visualstudio.com/vs/community), or [Visual Studio 2015](https://imagine.microsoft.com/en-us/Catalog/Product/101)
 
 install [GitHub Windows](https://windows.github.com/)
 
