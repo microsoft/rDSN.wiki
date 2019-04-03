@@ -7,8 +7,8 @@ The following commands will install all related modules into ```DSN_ROOT/lib```.
 ```
 c:\Work> git clone git@github.com:Microsoft/rDSN.git
 c:\Work> cd rDSN
-c:\Work\rDSN> ./run.cmd build Debug .\buildsln build_plugins
-c:\Work\rDSN> ./run.cmd install Debug .\buildsln
+c:\Work\rDSN> run.cmd build Debug .\buildsln build_plugins
+c:\Work\rDSN> run.cmd install Debug .\buildsln
 ```
 
 On Linux
