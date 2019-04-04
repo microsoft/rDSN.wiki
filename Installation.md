@@ -26,11 +26,11 @@ open "x64 Native Tools Command Prompt" for Visual Studio
 
 ```
 c:\projects> git clone https://github.com/Microsoft/rDSN.git
-c:\Projects\rDSN> run.cmd build Debug .\builddbg build_plugins
+c:\Projects\rDSN> run.cmd build Debug builddbg build_plugins
 c:\Projects\rDSN> run.cmd start_zk
-c:\Projects\rDSN> run.cmd test Debug .\builddbg
+c:\Projects\rDSN> run.cmd test Debug builddbg
 c:\Projects\rDSN> run.cmd stop_zk
-c:\Projects\rDSN> run.cmd install Debug .\builddbg
+c:\Projects\rDSN> run.cmd install Debug builddbg
 ```
 
 ***
